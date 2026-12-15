@@ -1,22 +1,24 @@
 package kg.helicopterflight.controller.customer;
 
-import java.util.List;
-import java.util.Map;
-import org.springframework.jdbc.core.JdbcTemplate;
+import kg.helicopterflight.model.Review;
+import kg.helicopterflight.service.ReviewService;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
-/** Gives the home page the reviews from the database. */
+import java.util.List;
+
+/** Gives the home page and the About page the reviews (through the service). */
 @ControllerAdvice(assignableTypes = {HomeController.class, AboutController.class})
 public class ReviewAdvice {
-    private final JdbcTemplate jdbc;
 
-    public ReviewAdvice(JdbcTemplate jdbc) {
-        this.jdbc = jdbc;
+    private final ReviewService reviewService;
+
+    public ReviewAdvice(ReviewService reviewService) {
+        this.reviewService = reviewService;
     }
 
     @ModelAttribute("reviews")
-    public List<Map<String, Object>> reviews() {
-        return jdbc.queryForList("SELECT * FROM review ORDER BY review_date DESC");
+    public List<Review> reviews() {
+        return reviewService.findAll();
     }
 }

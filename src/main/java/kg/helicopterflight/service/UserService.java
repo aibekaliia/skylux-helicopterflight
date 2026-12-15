@@ -63,6 +63,16 @@ public class UserService {
         return userRepository.findById(id);
     }
 
+    /** Changes the password of a user. The current password must be correct. */
+    public void changePassword(Long userId, String current, String fresh) {
+        AppUser user = get(userId);
+        if (fresh == null || fresh.length() < 6 || current == null
+                || !passwordEncoder.matches(current, user.getPasswordHash())) {
+            throw new ValidationException("Wrong current password, or the new one is too short.");
+        }
+        userRepository.updatePassword(userId, passwordEncoder.encode(fresh));
+    }
+
     /** Creates the admin account at the first start. */
     public void ensureAdmin(String email, String password) {
         if (userRepository.findByEmail(email).isEmpty()) {

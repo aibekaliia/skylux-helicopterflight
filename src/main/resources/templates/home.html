@@ -33,7 +33,7 @@
 </div></section>
 <section class="band "><div class="container">
 <h2 th:text="#{reviews.title}"></h2><p class="center muted" th:text="#{reviews.note}"></p>
-<div class="slider"><blockquote class="review" th:each="r : ${reviews}"><div class="stars" th:text="|${r.RATING} / 5 ★|"></div><p th:text="${r.BODY}"></p><footer th:text="|${r.AUTHOR} · ${r.REVIEW_DATE}|"></footer></blockquote></div>
+<div class="slider"><blockquote class="review" th:each="r : ${reviews}"><div class="stars" th:text="|${r.rating} / 5 ★|"></div><p th:text="${r.body}"></p><footer th:text="|${r.author} · ${r.reviewDate}|"></footer></blockquote></div>
 </div></section>
 <section class="band dark"><div class="container">
 <h2 th:text="#{safety.title}"></h2><p class="center" th:text="#{safety.text}"></p>

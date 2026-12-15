@@ -10,4 +10,5 @@ public interface UserRepository {
     Optional<AppUser> findByEmail(String email);
     List<AppUser> findAll();
     AppUser save(AppUser user);
+    void updatePassword(Long id, String passwordHash);
 }

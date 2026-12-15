@@ -25,7 +25,7 @@
     <div class="grid three"><div class="why" th:each="n : ${#numbers.sequence(1,3)}"><h3 th:text="#{'why.head' + ${n}}"></h3><p th:text="#{'why.text' + ${n}}"></p></div></div>
 
     <h2 th:text="#{reviews.title}">What our guests say</h2>
-    <div class="slider"><blockquote class="review" th:each="r : ${reviews}"><div class="stars" th:text="|${r.RATING} / 5 ★|"></div><p th:text="${r.BODY}"></p><footer th:text="|${r.AUTHOR} · ${r.REVIEW_DATE}|"></footer></blockquote></div>
+    <div class="slider"><blockquote class="review" th:each="r : ${reviews}"><div class="stars" th:text="|${r.rating} / 5 ★|"></div><p th:text="${r.body}"></p><footer th:text="|${r.author} · ${r.reviewDate}|"></footer></blockquote></div>
 
     <div class="stats-row">
         <div><b>2019</b><span th:text="#{about.statSince}">Since</span></div>

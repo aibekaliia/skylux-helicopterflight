@@ -1,42 +1,47 @@
 package kg.helicopterflight.controller.admin;
 
-import org.springframework.jdbc.core.JdbcTemplate;
+import kg.helicopterflight.exception.AppException;
+import kg.helicopterflight.service.ReviewService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-/** Add, edit and delete demo reviews. */
+/** Add, edit and delete reviews. The controller only calls the service. */
 @Controller
 @RequestMapping("/admin/reviews")
 public class AdminReviewController {
-    private final JdbcTemplate jdbc;
 
-    public AdminReviewController(JdbcTemplate jdbc) {
-        this.jdbc = jdbc;
+    private final ReviewService reviewService;
+
+    public AdminReviewController(ReviewService reviewService) {
+        this.reviewService = reviewService;
     }
 
     @GetMapping
     public String list(Model model) {
-        model.addAttribute("reviews", jdbc.queryForList("SELECT * FROM review ORDER BY id"));
+        model.addAttribute("reviews", reviewService.findAll());
         return "admin/reviews";
     }
 
     @PostMapping
     public String save(@RequestParam(required = false) Long id, @RequestParam String author,
-                       @RequestParam int rating, @RequestParam String body) {
-        int stars = Math.max(1, Math.min(5, rating));
-        if (id == null) {
-            jdbc.update("INSERT INTO review (author, rating, body, review_date) VALUES (?, ?, ?, CURRENT_DATE)",
-                    author, stars, body);
-        } else {
-            jdbc.update("UPDATE review SET author = ?, rating = ?, body = ? WHERE id = ?", author, stars, body, id);
+                       @RequestParam int rating, @RequestParam String body,
+                       RedirectAttributes redirectAttributes) {
+        try {
+            reviewService.save(id, author, rating, body);
+        } catch (AppException ex) {
+            redirectAttributes.addFlashAttribute("error", ex.getMessage());
         }
         return "redirect:/admin/reviews";
     }
 
     @PostMapping("/delete")
     public String delete(@RequestParam Long id) {
-        jdbc.update("DELETE FROM review WHERE id = ?", id);
+        reviewService.delete(id);
         return "redirect:/admin/reviews";
     }
 }
