@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Helicopters')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+<h1>Helicopters</h1>
+<form class="filters" method="get" th:action="@{/helicopters}">
+<label>Manufacturer<select name="brand"><option value="">All</option><option th:each="v : ${brands}" th:value="${v}" th:text="${v}" th:selected="${#strings.toString(v) == param.brand?.toString()}"></option></select></label>
+<label>Model<select name="model"><option value="">All</option><option th:each="v : ${models}" th:value="${v}" th:text="${v}" th:selected="${#strings.toString(v) == param.model?.toString()}"></option></select></label>
+<label>Year<select name="year"><option value="">All</option><option th:each="v : ${years}" th:value="${v}" th:text="${v}" th:selected="${#strings.toString(v) == param.year?.toString()}"></option></select></label>
+<label>Passengers from<input type="number" min="1" name="seats" th:value="${param.seats}"></label>
+<label>Max price, $<input type="number" min="0" name="maxPrice" th:value="${param.maxPrice}"></label>
+<label>Rental / Sale<select name="type"><option value="" th:selected="${param.type?.toString() == ''}">All</option><option value="rent" th:selected="${param.type?.toString() == 'rent'}">For Rent</option><option value="sale" th:selected="${param.type?.toString() == 'sale'}">For Sale</option></select></label>
+<label>Sort<select name="sort"><option value="" th:selected="${param.sort?.toString() == ''}">Name</option><option value="priceUp" th:selected="${param.sort?.toString() == 'priceUp'}">Price: Low to High</option><option value="priceDown" th:selected="${param.sort?.toString() == 'priceDown'}">Price: High to Low</option><option value="newest" th:selected="${param.sort?.toString() == 'newest'}">Newest First</option><option value="oldest" th:selected="${param.sort?.toString() == 'oldest'}">Oldest First</option></select></label>
+<button class="btn primary">Apply</button><a class="btn" th:href="@{/helicopters}">Reset</a></form>
+<p th:if="${helicopters.empty}">Nothing found. Press Reset.</p>
+<div class="grid"><div class="card" th:each="h : ${helicopters}">
+<img class="cover" th:src="${h.image}" alt=""><div class="card-body">
+<p class="offer" th:text="${h.forRent and h.forSale} ? 'For Rent  ·  For Sale' : (${h.forRent} ? 'For Rent' : 'For Sale')"></p>
+<h3 th:text="${h.fullName}"></h3>
+<p class="muted" th:text="|${h.brand} · ${h.productionYear} · ${h.seats} passengers|"></p>
+<p class="muted" th:text="|${h.rangeKm} km · ${h.cruiseSpeedKmh} km/h|"></p>
+<p th:if="${h.forRent}" th:text="|Rent: $${h.rentPricePerHour} / hour|"></p>
+<p th:if="${h.forSale}" th:text="|Price: $${h.salePrice}|"></p>
+<a class="btn" th:href="${h.forRent} ? @{/rent/{id}(id=${h.id})} : @{/buy/{id}(id=${h.id})}">View Details</a>
+</div></div></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

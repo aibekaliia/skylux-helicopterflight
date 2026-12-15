@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Booking')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container narrow">
+    <h1 th:text="'#' + ${booking.id} + ' ' + ${booking.title}">Booking</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <div class="box">
+        <p><span class="badge" th:classappend="'status-' + ${booking.status.name()}"
+                 th:text="#{${'status.' + booking.status.name()}}">Paid</span></p>
+        <p th:if="${booking.type.name() == 'TOUR'}"
+           th:text="#{common.date} + ': ' + ${#temporals.format(booking.tripDate, 'dd MMM yyyy')}">Date</p>
+        <p th:if="${booking.type.name() == 'RENT'}"
+           th:text="#{common.date} + ': ' + ${#temporals.format(booking.flightStart, 'dd MMM yyyy, HH:mm')} + ' (' + ${booking.flightHours} + ' h)'">Date</p>
+        <p th:text="#{common.adults} + ': ' + ${booking.adults} + ' | ' + #{common.children} + ': ' + ${booking.children}">Passengers</p>
+        <p><b th:text="#{common.total} + ': $' + ${booking.totalPrice}">Total</b></p>
+        <p class="muted" th:text="#{account.reference} + ': ' + ${booking.paymentReference}">Reference</p>
+        <p class="muted" th:text="#{account.paidWith} + ' ' + ${booking.cardLast4}">Card</p>
+
+        <th:block th:if="${booking.status.name() == 'PAID' and booking.daysLeft >= 0}">
+            <p class="countdown" th:if="${booking.daysLeft > 0}" th:text="#{account.daysLeft(${booking.daysLeft})}">3 days left</p>
+            <p class="countdown" th:if="${booking.daysLeft == 0}" th:text="#{account.today}">Today!</p>
+        </th:block>
+
+        <h3 th:text="#{tour.tips}">What to bring</h3>
+        <p th:if="${booking.type.name() == 'TOUR'}" th:text="${booking.tips}">Tips</p>
+        <p th:if="${booking.type.name() == 'RENT'}" th:text="#{account.rentTips}">Tips</p>
+
+        <form method="post" th:if="${booking.status.name() == 'PAID'}"
+              th:action="@{/account/bookings/{id}/cancel(id=${booking.id})}"
+              onsubmit="return confirm('?');">
+            <button class="btn danger" type="submit" th:text="#{account.cancel}">Cancel booking</button>
+        </form>
+    </div>
+    <p><a class="btn" th:href="@{/account}" th:text="#{common.back}">Back</a></p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

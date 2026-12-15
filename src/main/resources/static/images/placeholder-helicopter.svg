@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2742"/><stop offset="1" stop-color="#6e9bc7"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <polygon points="0,450 0,340 150,250 260,330 400,220 540,340 660,270 800,350 800,450" fill="#2a4766"/>
+  <g transform="translate(250,120)">
+    <line x1="30" y1="40" x2="330" y2="40" stroke="#e9eef5" stroke-width="6" stroke-linecap="round"/>
+    <rect x="175" y="40" width="10" height="22" fill="#cfd8e3"/>
+    <ellipse cx="170" cy="115" rx="105" ry="55" fill="#c9a227"/>
+    <path d="M100 100 Q130 70 185 75 L205 105 L100 115 Z" fill="#cfe4f7" opacity="0.9"/>
+    <polygon points="255,105 400,85 405,100 265,130" fill="#b38f1c"/>
+    <polygon points="395,60 410,60 410,115 395,100" fill="#b38f1c"/>
+    <line x1="85" y1="185" x2="255" y2="185" stroke="#e9eef5" stroke-width="6" stroke-linecap="round"/>
+    <line x1="120" y1="160" x2="115" y2="185" stroke="#e9eef5" stroke-width="5"/>
+    <line x1="220" y1="160" x2="225" y2="185" stroke="#e9eef5" stroke-width="5"/>
+  </g>
+</svg>

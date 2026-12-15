@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Reviews')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+<div th:replace="~{fragments :: messages}"></div>
+<h1>Reviews</h1>
+<p>Reviews are the guests' opinions. They are shown on the <b>home page</b> and on the <b>About Us</b> page, under "What our guests say". Add your own, or change and delete the examples.</p>
+<p><a class="btn" th:href="@{/}" target="_blank">Open the site and look</a></p>
+<h2>Add a review</h2>
+<form class="form" method="post" th:action="@{/admin/reviews}">
+    <label>Guest name</label><input name="author" required maxlength="100">
+    <label>Stars (from 1 to 5)</label><input name="rating" type="number" min="1" max="5" value="5" required>
+    <label>What the guest wrote</label><textarea name="body" required maxlength="1000"></textarea>
+    <button class="btn primary">Add review</button>
+</form>
+<h2>Existing reviews</h2>
+<div class="box" th:each="r : ${reviews}">
+    <form class="form" method="post" th:action="@{/admin/reviews}">
+        <input type="hidden" name="id" th:value="${r.ID}">
+        <label>Guest name</label><input name="author" required maxlength="100" th:value="${r.AUTHOR}">
+        <label>Stars (1 to 5)</label><input name="rating" type="number" min="1" max="5" required th:value="${r.RATING}">
+        <label>Review text</label><textarea name="body" required maxlength="1000" th:text="${r.BODY}"></textarea>
+        <button class="btn">Save changes</button>
+    </form>
+    <form method="post" th:action="@{/admin/reviews/delete}" onsubmit="return confirm('Delete this review?');">
+        <input type="hidden" name="id" th:value="${r.ID}"><button class="btn">Delete</button>
+    </form>
+</div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

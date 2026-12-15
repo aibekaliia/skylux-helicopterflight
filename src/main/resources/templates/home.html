@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('SkyLux')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+
+<section class="hero">
+<video th:if="${!#strings.isEmpty(site['hero_video'])}" autoplay muted loop playsinline th:src="${site['hero_video']}"></video>
+<div class="hero-text"><h1>SKY LUX</h1><p class="kicker">EXPERIENCE THE EXTRAORDINARY</p>
+<p th:text="#{hero.subtitle}"></p>
+<a class="btn primary big" th:href="@{/helicopters}" th:text="#{hero.explore}"></a>
+<a class="btn big" th:href="@{/tours}" th:text="#{hero.book}"></a></div></section>
+<div class="container"><div th:replace="~{fragments :: messages}"></div></div>
+<section class="band "><div class="container">
+<h2 th:text="#{home.featured}"></h2>
+<div class="grid"><th:block th:each="h : ${helicopters}"><div th:replace="~{fragments :: heliCard(${h}, 'rent')}"></div></th:block></div>
+<p class="center"><a class="btn" th:href="@{/buy}" th:text="#{nav.buy}"></a></p>
+</div></section>
+<section class="band dark"><div class="container">
+<h2 th:text="#{home.destinations}"></h2>
+<div class="grid regions"><a class="region" th:each="r : ${regions}" th:href="@{/tours(region=${r.code})}"><img class="cover" th:src="${r.image}" alt=""><span th:text="${r.name}"></span></a></div>
+<h2 th:text="#{home.popularTours}"></h2><div class="grid"><th:block th:each="t : ${tours}"><div th:replace="~{fragments :: tourCard(${t})}"></div></th:block></div>
+<p class="center"><a class="btn" th:href="@{/tours}" th:text="#{common.viewAll}"></a></p>
+</div></section>
+<section class="band "><div class="container">
+<h2 th:text="#{moments.title}"></h2>
+<div class="moments"><img th:each="n : ${#numbers.sequence(1,6)}" th:src="@{'/images/moment' + ${n} + '.jpg'}" alt="" loading="lazy"></div>
+<p class="center"><a class="btn" th:href="@{/consultation}" th:text="#{photo.ask}"></a></p>
+</div></section>
+<section class="band dark"><div class="container">
+<h2 th:text="#{why.title}"></h2>
+<div class="grid three"><div class="why" th:each="n : ${#numbers.sequence(1,3)}"><h3 th:text="#{'why.head' + ${n}}"></h3><p th:text="#{'why.text' + ${n}}"></p></div></div>
+</div></section>
+<section class="band "><div class="container">
+<h2 th:text="#{reviews.title}"></h2><p class="center muted" th:text="#{reviews.note}"></p>
+<div class="slider"><blockquote class="review" th:each="r : ${reviews}"><div class="stars" th:text="|${r.RATING} / 5 ★|"></div><p th:text="${r.BODY}"></p><footer th:text="|${r.AUTHOR} · ${r.REVIEW_DATE}|"></footer></blockquote></div>
+</div></section>
+<section class="band dark"><div class="container">
+<h2 th:text="#{safety.title}"></h2><p class="center" th:text="#{safety.text}"></p>
+<p class="center"><a class="btn" th:href="@{/about}" th:text="#{about.more}"></a></p>
+</div></section>
+<section class="band "><div class="container">
+<h2 th:text="#{home.faq}"></h2>
+<div class="faq"><details th:each="f : ${faq}"><summary th:text="${f.question}"></summary><p th:text="${f.answer}"></p></details></div>
+<p class="center"><a class="btn" th:href="@{/faq}" th:text="#{common.viewAll}"></a></p>
+</div></section>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

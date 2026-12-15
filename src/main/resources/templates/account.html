@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('My account')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+    <h1 th:text="#{account.title}">My account</h1>
+    <p class="muted" th:text="${user.fullName} + ' | ' + ${user.email}">Name</p>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <div class="next-trip" th:if="${nextTrip != null}">
+        <h2 th:text="#{account.next}">Your next trip</h2>
+        <h3 th:text="${nextTrip.title}">Trip</h3>
+        <p th:text="${#temporals.format(nextTrip.tripDate, 'dd MMM yyyy')}">date</p>
+        <p class="countdown" th:if="${nextTrip.daysLeft > 0}" th:text="#{account.daysLeft(${nextTrip.daysLeft})}">3 days left</p>
+        <p class="countdown" th:if="${nextTrip.daysLeft == 0}" th:text="#{account.today}">Today!</p>
+        <h4 th:text="#{tour.tips}">What to bring</h4>
+        <p th:if="${nextTrip.type.name() == 'TOUR'}" th:text="${nextTrip.tips}">Tips</p>
+        <p th:if="${nextTrip.type.name() == 'RENT'}" th:text="#{account.rentTips}">Tips</p>
+        <a class="btn" th:href="@{/account/bookings/{id}(id=${nextTrip.id})}" th:text="#{common.details}">Details</a>
+    </div>
+
+    <h2 th:text="#{account.history}">My bookings</h2>
+    <p th:if="${#lists.isEmpty(bookings)}" class="muted" th:text="#{account.noBookings}">No bookings</p>
+    <table th:if="${!#lists.isEmpty(bookings)}">
+        <thead>
+        <tr>
+            <th>#</th><th>Trip</th><th th:text="#{common.date}">Date</th>
+            <th th:text="#{common.total}">Total</th><th th:text="#{common.status}">Status</th><th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="b : ${bookings}">
+            <td th:text="${b.id}">1</td>
+            <td th:text="${b.title}">Trip</td>
+            <td th:text="${#temporals.format(b.tripDate, 'dd MMM yyyy')}">date</td>
+            <td th:text="'$' + ${b.totalPrice}">$0</td>
+            <td><span class="badge" th:classappend="'status-' + ${b.status.name()}"
+                      th:text="#{${'status.' + b.status.name()}}">Paid</span></td>
+            <td><a class="btn small" th:href="@{/account/bookings/{id}(id=${b.id})}" th:text="#{common.details}">Details</a></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p><a class="btn primary" th:href="@{/tours}" th:text="#{nav.tours}">Tours</a></p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

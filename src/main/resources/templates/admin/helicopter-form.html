@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Helicopter')}"></head>
+<body>
+<header th:replace="~{fragments :: adminHeader}"></header>
+<main class="container narrow">
+    <h1 th:text="${helicopter.id == null} ? 'Add helicopter' : 'Edit helicopter'">Helicopter</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form class="form" th:object="${helicopter}" method="post"
+          th:action="${helicopter.id == null} ? @{/admin/helicopters} : @{/admin/helicopters/{id}(id=${helicopter.id})}">
+        <div class="two">
+            <div><label>Brand</label><input type="text" th:field="*{brand}" required></div>
+            <div><label>Model</label><input type="text" th:field="*{model}" required></div>
+        </div>
+        <div class="two">
+            <div><label>Production year</label><input type="number" th:field="*{productionYear}" required></div>
+            <div><label>Seats</label><input type="number" th:field="*{seats}" required></div>
+        </div>
+        <div class="two">
+            <div><label>Range (km)</label><input type="number" th:field="*{rangeKm}" required></div>
+            <div><label>Cruise speed (km/h)</label><input type="number" th:field="*{cruiseSpeedKmh}" required></div>
+        </div>
+        <label class="check"><input type="checkbox" th:field="*{forRent}"> For rent</label>
+        <label>Rent price per hour ($)</label>
+        <input type="number" step="0.01" th:field="*{rentPricePerHour}">
+        <label class="check"><input type="checkbox" th:field="*{forSale}"> For sale</label>
+        <label>Sale price ($)</label>
+        <input type="number" step="0.01" th:field="*{salePrice}">
+        <label class="check"><input type="checkbox" th:field="*{available}"> Available (shown on the site)</label>
+        <label>Photo (link, or a file path like /images/r44.jpg)</label>
+        <input type="text" th:field="*{imageUrl}">
+
+        <h3>Description in different languages</h3>
+        <label>English</label>
+        <textarea name="tr_en_description" rows="3" th:text="${tr['en_description'] ?: tr['tr_en_description']}"></textarea>
+        <label>Русский</label>
+        <textarea name="tr_ru_description" rows="3" th:text="${tr['ru_description'] ?: tr['tr_ru_description']}"></textarea>
+        <label>Кыргызча</label>
+        <textarea name="tr_ky_description" rows="3" th:text="${tr['ky_description'] ?: tr['tr_ky_description']}"></textarea>
+        <p class="muted">Other languages show the English text.</p>
+
+        <button class="btn primary" type="submit">Save</button>
+        <a class="btn" th:href="@{/admin/helicopters}">Back</a>
+    </form>
+</main>
+</body>
+</html>

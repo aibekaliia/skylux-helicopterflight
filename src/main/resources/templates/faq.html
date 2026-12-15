@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('FAQ')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container narrow">
+    <h1 th:text="#{faq.title}">Frequently asked questions</h1>
+    <div class="faq">
+        <details th:each="f : ${faq}">
+            <summary th:text="${f.question}">Question</summary>
+            <p th:text="${f.answer}">Answer</p>
+        </details>
+    </div>
+    <p><a class="btn primary" th:href="@{/consultation}" th:text="#{consult.title}">Consultation</a></p>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

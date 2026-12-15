@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Rent')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+    <h1 th:text="#{rent.title}">Helicopter rent</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="grid">
+        <th:block th:each="h : ${helicopters}">
+            <div th:replace="~{fragments :: heliCard(${h}, 'rent')}"></div>
+        </th:block>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

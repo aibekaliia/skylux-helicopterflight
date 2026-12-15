@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Become a Partner')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container narrow">
+<h1>Become a Partner</h1>
+<div th:replace="~{fragments :: messages}"></div>
+<form class="form" method="post" th:action="@{/partner}">
+<label>Company Name</label><input name="company" type="text" required maxlength="150">
+<label>Contact Person</label><input name="fullName" type="text" required maxlength="150">
+<label>Business Type</label><input name="business" type="text" required maxlength="150">
+<label>Phone</label><input name="phone" type="tel" required maxlength="150">
+<label>Email</label><input name="email" type="email" required maxlength="150">
+<label>Partnership Proposal</label><textarea name="proposal" required maxlength="1500"></textarea>
+<button class="btn primary">Send request</button></form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

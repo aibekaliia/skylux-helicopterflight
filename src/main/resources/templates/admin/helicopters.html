@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Helicopters')}"></head>
+<body>
+<header th:replace="~{fragments :: adminHeader}"></header>
+<main class="container wide">
+    <h1>Helicopters</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <p><a class="btn primary" th:href="@{/admin/helicopters/new}">Add helicopter</a></p>
+    <table>
+        <thead>
+        <tr><th>#</th><th>Helicopter</th><th>Year</th><th>Seats</th><th>Rent / hour</th><th>Sale price</th><th>Available</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="h : ${helicopters}">
+            <td th:text="${h.id}">1</td>
+            <td th:text="${h.fullName}">Brand Model</td>
+            <td th:text="${h.productionYear}">2020</td>
+            <td th:text="${h.seats}">4</td>
+            <td th:text="${h.forRent} ? '$' + ${h.rentPricePerHour} : '-'">$0</td>
+            <td th:text="${h.forSale} ? '$' + ${h.salePrice} : '-'">$0</td>
+            <td th:text="${h.available} ? 'Yes' : 'No'">Yes</td>
+            <td>
+                <a class="btn small" th:href="@{/admin/helicopters/{id}/edit(id=${h.id})}">Edit</a>
+                <form class="inline" method="post" th:action="@{/admin/helicopters/{id}/delete(id=${h.id})}"
+                      onsubmit="return confirm('Delete this helicopter?');">
+                    <button class="btn danger small" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

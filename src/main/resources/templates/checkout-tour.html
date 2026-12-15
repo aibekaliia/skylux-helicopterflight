@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Checkout')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+    <h1 th:text="#{checkout.title}">Checkout</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <div class="checkout">
+        <div class="box">
+            <img class="cover" th:src="${tour.image}" alt="">
+            <h3 th:text="${tour.title}">Tour title</h3>
+            <p class="muted" th:if="${tour.region != null}" th:text="${tour.region.name}">Region</p>
+            <p th:text="#{common.date} + ': ' + ${#temporals.format(departure.startDate, 'dd MMM yyyy')}">Date</p>
+            <p th:text="#{tour.seatsLeft} + ': ' + ${departure.seatsLeft}">Seats left</p>
+            <p th:text="#{common.adults} + ': $' + ${tour.pricePerPerson}">Adult price</p>
+            <p th:text="#{tour.childPrice} + ': $' + ${tour.childPrice}">Child price</p>
+            <h3><span th:text="#{common.total}">Total</span>: $<span id="total">0</span></h3>
+        </div>
+
+        <form class="form" method="post" th:action="@{/checkout/tour/{id}(id=${departure.id})}"
+              th:attr="data-adult=${tour.pricePerPerson},data-child=${tour.childPrice}" id="tour-form">
+            <h3 th:text="#{checkout.passengers}">Passengers</h3>
+            <div class="two">
+                <div>
+                    <label th:text="#{common.adults}">Adults</label>
+                    <input type="number" name="adults" min="1" max="40" th:value="${form.adults}" required>
+                </div>
+                <div>
+                    <label th:text="#{common.children}">Children</label>
+                    <input type="number" name="children" min="0" max="40" th:value="${form.children}" required>
+                </div>
+            </div>
+
+            <h3 th:text="#{checkout.payment}">Payment</h3>
+            <p class="demo" th:text="#{checkout.demo}">Demo payment</p>
+            <label th:text="#{checkout.cardNumber}">Card number</label>
+            <input type="text" name="cardNumber" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required>
+            <div class="two">
+                <div>
+                    <label th:text="#{checkout.expiry}">Expiry</label>
+                    <input type="text" name="expiry" autocomplete="off" placeholder="12/30" maxlength="5" required>
+                </div>
+                <div>
+                    <label th:text="#{checkout.cvv}">CVV</label>
+                    <input type="password" name="cvv" inputmode="numeric" autocomplete="off" maxlength="4" required>
+                </div>
+            </div>
+            <label th:text="#{checkout.cardName}">Name on card</label>
+            <input type="text" name="holderName" autocomplete="off" required>
+            <button class="btn primary big" type="submit" th:text="#{checkout.pay}">Pay and book</button>
+        </form>
+    </div>
+<div class="box" th:each="k : ${ {'booking_terms','cancel_terms','payment_info'} }" th:if="${!#strings.isEmpty(site[k])}" th:text="${site[k]}"></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+<script>
+    (function () {
+        var form = document.getElementById('tour-form');
+        var adult = parseFloat(form.dataset.adult), child = parseFloat(form.dataset.child);
+        function update() {
+            var a = parseInt(form.adults.value) || 0, c = parseInt(form.children.value) || 0;
+            document.getElementById('total').textContent = (a * adult + c * child).toFixed(2);
+        }
+        form.adults.addEventListener('input', update);
+        form.children.addEventListener('input', update);
+        update();
+    })();
+</script>
+</body>
+</html>

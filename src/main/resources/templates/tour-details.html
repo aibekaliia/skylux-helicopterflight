@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Tour')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <div class="detail">
+        <img class="cover big" th:src="${tour.image}" alt="">
+        <div>
+            <span class="tag" th:if="${tour.region != null}" th:text="${tour.region.name}">Region</span>
+            <h1 th:text="${tour.title}">Tour title</h1>
+            <p th:text="${tour.summary}">Summary</p>
+            <p class="price">
+                <b th:text="'$' + ${tour.pricePerPerson}">$0</b> <span class="muted" th:text="#{common.perPerson}">per person</span>
+                <span class="muted" th:text="' | ' + ${tour.durationDays} + ' ' + #{common.days}"></span>
+            </p>
+            <p class="muted" th:text="#{tour.childPrice} + ': $' + ${tour.childPrice}">Child price</p>
+        </div>
+    </div>
+
+    <p class="muted" th:text="'Passengers: up to ' + ${tour.maxGroupSize}"></p>
+    <h2>Gallery</h2>
+    <p class="muted">Illustrative photos.</p>
+    <div class="thumbs"><img th:src="${tour.image}" alt="">
+<img th:if="${tour.id == 1}" th:src="@{/images/t1-1.jpg}" alt="">
+<img th:if="${tour.id == 1}" th:src="@{/images/t1-2.jpg}" alt="">
+<img th:if="${tour.id == 2}" th:src="@{/images/t2-1.jpg}" alt="">
+<img th:if="${tour.id == 2}" th:src="@{/images/t2-2.jpg}" alt="">
+<img th:if="${tour.id == 3}" th:src="@{/images/t3-1.jpg}" alt="">
+<img th:if="${tour.id == 3}" th:src="@{/images/t3-2.jpg}" alt="">
+<img th:if="${tour.id == 4}" th:src="@{/images/t4-1.jpg}" alt="">
+<img th:if="${tour.id == 4}" th:src="@{/images/t4-2.jpg}" alt="">
+<img th:if="${tour.id == 5}" th:src="@{/images/t5-1.jpg}" alt="">
+<img th:if="${tour.id == 5}" th:src="@{/images/t5-2.jpg}" alt="">
+<img th:if="${tour.id == 6}" th:src="@{/images/t6-1.jpg}" alt="">
+<img th:if="${tour.id == 7}" th:src="@{/images/t7-1.jpg}" alt="">
+<img th:if="${tour.id == 7}" th:src="@{/images/t7-2.jpg}" alt="">
+<img th:if="${tour.id == 7}" th:src="@{/images/t7-3.jpg}" alt="">
+<img th:if="${tour.id == 8}" th:src="@{/images/t8-1.jpg}" alt="">
+<img th:if="${tour.id == 8}" th:src="@{/images/t8-2.jpg}" alt="">
+<img th:if="${tour.id == 8}" th:src="@{/images/t8-3.jpg}" alt="">
+    </div>
+    <th:block th:replace="~{fragments :: lightbox}"></th:block>
+    <h2>Route map</h2>
+    <p class="muted">Approximate air route for this study project. Solid line: the flight there. Dashed line: the way back.</p>
+    <div id="map" th:attr="data-tour=${tour.id}"></div>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script th:src="@{/js/tour-map.js}"></script>
+    <h2>Included in the price (demo)</h2>
+    <ul><li>Helicopter flight with a pilot</li><li>Safety briefing</li><li>Headsets during the flight</li></ul>
+    <h2>Weather &amp; Safety Information</h2>
+    <p>Mountain weather changes quickly. A flight may be moved or cancelled for safety. Stops and landings must be agreed in advance.</p>
+
+    <h2 th:text="#{tour.departures}">Departure dates</h2>
+    <p th:if="${#lists.isEmpty(tour.departures)}" class="muted" th:text="#{tour.noDepartures}">No dates</p>
+    <table th:if="${!#lists.isEmpty(tour.departures)}">
+        <thead>
+        <tr><th th:text="#{common.date}">Date</th><th th:text="#{tour.seatsLeft}">Seats left</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="d : ${tour.departures}">
+            <td th:text="${#temporals.format(d.startDate, 'dd MMM yyyy')}">date</td>
+            <td th:text="${d.seatsLeft}">6</td>
+            <td>
+                <a class="btn primary small" th:if="${d.seatsLeft > 0}"
+                   th:href="@{/checkout/tour/{id}(id=${d.id})}" th:text="#{common.book}">Book</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2 th:text="#{tour.tips}">What to bring</h2>
+    <div class="tips" th:text="${tour.tips}">Tips</div>
+
+    <h2 th:text="#{tour.helicopters}">Helicopters on this tour</h2>
+    <div class="grid">
+        <div class="card" th:each="h : ${tour.helicopters}">
+            <img class="cover" th:src="${h.image}" alt="">
+            <div class="card-body">
+                <h3 th:text="${h.fullName}">Brand Model</h3>
+                <p class="muted" th:text="${h.seats} + ' ' + #{common.seats}">6 seats</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 th:text="#{tour.ask}">Ask a question about this tour</h2>
+    <div th:replace="~{fragments :: inquiryForm('TOUR', null, ${tour.id})}"></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

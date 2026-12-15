@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Requests')}"></head>
+<body>
+<header th:replace="~{fragments :: adminHeader}"></header>
+<main class="container wide">
+    <h1>Requests from visitors</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <p class="muted" th:if="${#lists.isEmpty(inquiries)}">No requests yet.</p>
+    <table th:if="${!#lists.isEmpty(inquiries)}">
+        <thead>
+        <tr><th>#</th><th>Date</th><th>Type</th><th>About</th><th>Customer</th><th>People</th><th>Dates / message</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="q : ${inquiries}">
+            <td th:text="${q.id}">1</td>
+            <td th:text="${#temporals.format(q.createdAt, 'dd MMM yyyy HH:mm')}">date</td>
+            <td th:text="${q.type}">TYPE</td>
+            <td th:text="${q.subject}">-</td>
+            <td>
+                <b th:text="${q.fullName}">Name</b><br>
+                <a th:href="'mailto:' + ${q.email}" th:text="${q.email}">email</a><br>
+                <span th:if="${!#strings.isEmpty(q.phone)}">
+                    <span th:text="${q.phone}">phone</span>
+                    <a th:href="'https://wa.me/' + ${#strings.replace(#strings.replace(q.phone, '+', ''), ' ', '')}"
+                       target="_blank" rel="noopener">WhatsApp</a>
+                </span>
+            </td>
+            <td th:text="${q.adults} + ' adults, ' + ${q.children} + ' children'">1 adults</td>
+            <td>
+                <span th:text="${q.preferredDates}"></span><br>
+                <span class="muted" th:text="${q.message}"></span>
+            </td>
+            <td>
+                <span class="badge" th:text="${q.status}">NEW</span>
+                <form class="inline" method="post" th:action="@{/admin/inquiries/{id}/status(id=${q.id})}">
+                    <select name="status">
+                        <option value="NEW" th:selected="${q.status.name() == 'NEW'}">NEW</option>
+                        <option value="IN_PROGRESS" th:selected="${q.status.name() == 'IN_PROGRESS'}">IN_PROGRESS</option>
+                        <option value="CLOSED" th:selected="${q.status.name() == 'CLOSED'}">CLOSED</option>
+                    </select>
+                    <button class="btn small" type="submit">Save</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

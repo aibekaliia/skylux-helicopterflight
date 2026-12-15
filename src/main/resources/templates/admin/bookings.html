@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Bookings')}"></head>
+<body>
+<header th:replace="~{fragments :: adminHeader}"></header>
+<main class="container wide">
+    <h1>Bookings</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <p class="muted" th:if="${#lists.isEmpty(bookings)}">No bookings yet.</p>
+    <table th:if="${!#lists.isEmpty(bookings)}">
+        <thead>
+        <tr><th>#</th><th>Customer</th><th>Type</th><th>Trip</th><th>Date</th><th>People</th><th>Total</th><th>Payment</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="b : ${bookings}">
+            <td th:text="${b.id}">1</td>
+            <td>
+                <span th:if="${b.user != null}">
+                    <b th:text="${b.user.fullName}">Name</b><br>
+                    <a th:href="'mailto:' + ${b.user.email}" th:text="${b.user.email}">email</a>
+                </span>
+            </td>
+            <td th:text="${b.type}">TOUR</td>
+            <td th:text="${b.title}">Trip</td>
+            <td th:text="${#temporals.format(b.tripDate, 'dd MMM yyyy')}">date</td>
+            <td th:text="${b.adults} + ' + ' + ${b.children}">2 + 1</td>
+            <td th:text="'$' + ${b.totalPrice}">$0</td>
+            <td class="muted" th:text="${b.paymentReference} + ' (card ' + ${b.cardLast4} + ')'">PAY</td>
+            <td><span class="badge" th:classappend="'status-' + ${b.status.name()}" th:text="${b.status}">PAID</span></td>
+            <td>
+                <form class="inline" th:if="${b.status.name() == 'PAID'}" method="post"
+                      th:action="@{/admin/bookings/{id}/complete(id=${b.id})}">
+                    <button class="btn small" type="submit">Complete</button>
+                </form>
+                <form class="inline" th:if="${b.status.name() == 'PAID'}" method="post"
+                      th:action="@{/admin/bookings/{id}/cancel(id=${b.id})}"
+                      onsubmit="return confirm('Cancel this booking?');">
+                    <button class="btn danger small" type="submit">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

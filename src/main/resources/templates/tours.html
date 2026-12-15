@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Tours')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+    <h1 th:text="#{tours.title}">Helicopter tours</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <div class="chips">
+        <a class="chip" th:classappend="${selectedRegion == null} ? 'active'" th:href="@{/tours}"
+           th:text="#{common.allRegions}">All regions</a>
+        <a class="chip" th:each="r : ${regions}" th:href="@{/tours(region=${r.code})}"
+           th:classappend="${selectedRegion == r.code} ? 'active'" th:text="${r.name}">Region</a>
+    </div>
+
+    <div class="grid">
+        <th:block th:each="t : ${tours}">
+            <div th:replace="~{fragments :: tourCard(${t})}"></div>
+        </th:block>
+    </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

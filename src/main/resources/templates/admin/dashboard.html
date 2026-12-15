@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Admin')}"></head>
+<body>
+<header th:replace="~{fragments :: adminHeader}"></header>
+<main class="container">
+    <h1>Dashboard</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="grid stats">
+        <a class="stat" th:href="@{/admin/inquiries}"><b th:text="${newInquiries}">0</b><span>New requests</span></a>
+        <a class="stat" th:href="@{/admin/inquiries}"><b th:text="${inquiryCount}">0</b><span>All requests</span></a>
+        <a class="stat" th:href="@{/admin/bookings}"><b th:text="${paidCount}">0</b><span>Paid bookings</span></a>
+        <a class="stat" th:href="@{/admin/bookings}"><b th:text="${bookingCount}">0</b><span>All bookings</span></a>
+        <div class="stat"><b th:text="'$' + ${revenue}">$0</b><span>Revenue (demo)</span></div>
+        <a class="stat" th:href="@{/admin/helicopters}"><b th:text="${helicopterCount}">0</b><span>Helicopters</span></a>
+        <a class="stat" th:href="@{/admin/tours}"><b th:text="${tourCount}">0</b><span>Tours</span></a>
+    </div>
+</main>
+</body>
+</html>

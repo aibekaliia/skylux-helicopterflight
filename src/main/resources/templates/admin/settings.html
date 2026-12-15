@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Settings')}"></head>
+<body>
+<header th:replace="~{fragments :: adminHeader}"></header>
+<main class="container narrow">
+    <h1>Site settings</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form class="form" method="post" th:action="@{/admin/settings}">
+        <details open><summary>General</summary>
+<label>Company name</label><input type="text" name="company_name" maxlength="500" th:value="${site['company_name']}">
+<label>Description (footer)</label><textarea name="description" maxlength="500" th:text="${site['description']}"></textarea>
+</details>
+<details open><summary>Contact</summary>
+<label>WhatsApp link (for example https://wa.me/996555123456)</label>
+        <input type="text" name="whatsapp" th:value="${site['whatsapp']}">
+        <label>Email</label>
+        <input type="text" name="email" th:value="${site['email']}">
+        <label>Phone</label>
+        <input type="text" name="phone" th:value="${site['phone']}">
+        <label>Address</label>
+        <input type="text" name="address" th:value="${site['address']}">
+        <label>Instagram link</label>
+        <input type="text" name="instagram" th:value="${site['instagram']}">
+        </details>
+<details open><summary>Appearance</summary>
+<label>Main photo path, for example /images/tien-shan.jpg</label><input type="text" name="hero_image" maxlength="500" th:value="${site['hero_image']}">
+<label>Hero video (a link or a file path like /videos/hero.mp4). Empty = picture only.</label>
+        <input type="text" name="hero_video" th:value="${site['hero_video']}">
+        <label>Gold colour</label><input type="color" name="gold" th:value="${#strings.isEmpty(site['gold'])} ? '#C5A46D' : ${site['gold']}">
+<label>Default theme</label><select name="theme"><option value="light" th:selected="${site['theme'] != 'dark'}">Light</option><option value="dark" th:selected="${site['theme'] == 'dark'}">Dark</option></select>
+</details>
+<details open><summary>Announcement</summary>
+<label>Message at the top of every page (empty = hidden)</label><input type="text" name="notice" maxlength="500" th:value="${site['notice']}">
+</details>
+<details open><summary>Booking</summary>
+<label>Booking conditions</label><textarea name="booking_terms" maxlength="500" th:text="${site['booking_terms']}"></textarea>
+<label>Cancellation conditions</label><textarea name="cancel_terms" maxlength="500" th:text="${site['cancel_terms']}"></textarea>
+<label>Payment information</label><textarea name="payment_info" maxlength="500" th:text="${site['payment_info']}"></textarea>
+</details>
+<button class="btn primary" type="submit">Save</button>
+    </form>
+<h2>Security</h2>
+    <form class="form" method="post" th:action="@{/admin/settings/password}">
+        <label>Current password</label><input type="password" name="current" required>
+        <label>New password (at least 6 characters)</label><input type="password" name="fresh" required minlength="6">
+        <button class="btn">Change password</button>
+    </form>
+</main>
+</body>
+</html>

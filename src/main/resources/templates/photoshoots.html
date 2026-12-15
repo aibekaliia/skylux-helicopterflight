@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Photoshoots')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+<div th:replace="~{fragments :: messages}"></div>
+<img class="wide" th:src="@{/images/h125.jpg}" alt=""><h1>HELICOPTER PHOTOSHOOTS</h1><p>Make your moments unforgettable.</p>
+<div class="grid">
+<div class="card"><img class="cover" th:src="@{/images/moment1.jpg}" alt=""><div class="card-body"><h3>Classic Photoshoot</h3><p>Photos next to the helicopter on the ground.</p><p class="muted">Price on request</p><a class="btn" href="#request" onclick="document.getElementById('pack').value='Classic Photoshoot'">Request a Photoshoot</a></div></div>
+<div class="card"><img class="cover" th:src="@{/images/moment2.jpg}" alt=""><div class="card-body"><h3>Mountain Photoshoot</h3><p>A shoot at an agreed scenic location.</p><p class="muted">Price on request</p><a class="btn" href="#request" onclick="document.getElementById('pack').value='Mountain Photoshoot'">Request a Photoshoot</a></div></div>
+<div class="card"><img class="cover" th:src="@{/images/door.jpg}" alt=""><div class="card-body"><h3>Premium Photoshoot</h3><p>Longer shoot with a photographer and several looks.</p><p class="muted">Price on request</p><a class="btn" href="#request" onclick="document.getElementById('pack').value='Premium Photoshoot'">Request a Photoshoot</a></div></div>
+</div>
+<h2 id="request">Request</h2>
+<p class="muted">This is a request, not a confirmed booking. The location must be agreed in advance and pass a safety check.</p>
+<form class="form" method="post" th:action="@{/photoshoots}">
+<label>Name</label><input name="fullName" type="text" required maxlength="150">
+<label>Email</label><input name="email" type="email" required maxlength="150">
+<label>Phone</label><input name="phone" type="tel" required maxlength="150">
+<label>Preferred date</label><input name="preferredDates" type="date" required maxlength="150">
+<label>Participants</label><input name="adults" type="number" required min="1" max="40" value="1">
+<label>Preferred location</label><input name="location" type="text" required maxlength="150">
+<label>Package</label><select name="pack" id="pack"><option>Classic Photoshoot</option><option>Mountain Photoshoot</option><option>Premium Photoshoot</option></select>
+<label>Photographer needed?</label><select name="photographer"><option>Yes</option><option>No</option></select>
+<label>Wishes</label><textarea name="wishes" maxlength="1500"></textarea>
+<button class="btn primary">Send request</button></form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

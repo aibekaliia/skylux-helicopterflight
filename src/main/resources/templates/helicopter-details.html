@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Helicopter')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <div class="detail">
+        <img class="cover big" th:src="${helicopter.image}" alt="">
+        <div>
+            <h1 th:text="${helicopter.fullName}">Brand Model</h1>
+            <p th:text="${helicopter.description}">Description</p>
+            <table class="specs">
+                <tr><th th:text="#{common.year}">Year</th><td th:text="${helicopter.productionYear}">2020</td></tr>
+                <tr><th th:text="#{common.seats}">Seats</th><td th:text="${helicopter.seats}">6</td></tr>
+                <tr><th th:text="#{common.range}">Range</th><td th:text="${helicopter.rangeKm} + ' ' + #{common.km}">600 km</td></tr>
+                <tr><th th:text="#{common.speed}">Speed</th><td th:text="${helicopter.cruiseSpeedKmh} + ' ' + #{common.km} + '/h'">240 km/h</td></tr>
+            </table>
+
+            <div class="box" th:if="${helicopter.forRent and helicopter.available}">
+                <h3 th:text="#{nav.rent}">Rent</h3>
+                <p class="price"><b th:text="'$' + ${helicopter.rentPricePerHour}">$0</b>
+                    <span class="muted" th:text="#{common.perHour}">per hour</span></p>
+                <a class="btn primary" th:href="@{/checkout/rent/{id}(id=${helicopter.id})}" th:text="#{rent.book}">Book</a>
+            </div>
+            <div class="box" th:if="${helicopter.forSale}">
+                <h3 th:text="#{nav.buy}">Buy</h3>
+                <p class="price"><b th:text="'$' + ${helicopter.salePrice}">$0</b></p>
+            </div>
+        </div>
+    </div>
+
+<h2>Gallery</h2>
+<p class="muted">Interior, cockpit, cabin and detail photos are illustrative and may show another model.</p>
+<div class="tabs"><button class="btn" data-tab="all">All</button><button class="btn" data-tab="Exterior">Exterior</button><button class="btn" data-tab="Interior">Interior</button><button class="btn" data-tab="Cockpit">Cockpit</button><button class="btn" data-tab="Cabin">Passenger Cabin</button><button class="btn" data-tab="Details">Details</button></div>
+<div class="thumbs"><img th:src="${helicopter.image}" data-s="Exterior" alt="Exterior">
+<img th:src="@{/images/g-interior1.jpg}" data-s="Interior" alt="Interior">
+<img th:src="@{/images/g-interior2.jpg}" data-s="Interior" alt="Interior">
+<img th:src="@{/images/g-cockpit1.jpg}" data-s="Cockpit" alt="Cockpit">
+<img th:src="@{/images/g-cockpit2.jpg}" data-s="Cockpit" alt="Cockpit">
+<img th:src="@{/images/g-cabin1.jpg}" data-s="Cabin" alt="Cabin">
+<img th:src="@{/images/g-cabin2.jpg}" data-s="Cabin" alt="Cabin">
+<img th:src="@{/images/g-detail1.jpg}" data-s="Details" alt="Details">
+<img th:src="@{/images/g-detail2.jpg}" data-s="Details" alt="Details">
+</div>
+<th:block th:replace="~{fragments :: lightbox}"></th:block>
+
+    <th:block th:if="${helicopter.forSale}">
+        <h2 th:text="#{buy.request}">Request to buy</h2>
+        <div th:replace="~{fragments :: inquiryForm('BUY', ${helicopter.id}, null)}"></div>
+    </th:block>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

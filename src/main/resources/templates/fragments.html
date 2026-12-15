@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | SkyLux'">SkyLux</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+<script th:src="@{/js/theme.js}"></script>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="topbar" th:fragment="siteHeader">
+    <a class="logo" th:href="@{/}"><img class="mark" th:src="@{/images/logo.png}" alt=""><span th:text="${!#strings.isEmpty(site['company_name'])} ? ${site['company_name']} : 'SkyLux'">SkyLux</span></a>
+    <nav class="menu">
+        <a th:href="@{/}" th:text="#{nav.home}">Home</a>
+        <a th:href="@{/helicopters}" th:text="#{nav.helicopters}">Helicopters</a>
+        <a th:href="@{/photoshoots}" th:text="#{nav.photoshoots}">Photoshoots</a>
+        <a th:href="@{/sell}" th:text="#{nav.sell}">Sell</a>
+        <a th:href="@{/partner}" th:text="#{nav.partner}">Partner</a>
+        ...
+        <a href="#contact" th:text="#{nav.contact}">Contact</a>
+    </nav>
+    <th:block th:if="${!#strings.isEmpty(site['gold'])}"><style th:inline="text">:root{--gold:[[${site['gold']}]]}</style></th:block>
+    <th:block th:if="${!#strings.isEmpty(site['hero_image'])}"><style th:inline="text">.hero{background-image:url('[[${site['hero_image']}]]')}</style></th:block>
+    <div class="right" th:attr="data-theme-default=${site['theme']}">
+        <select class="lang" aria-label="Language"
+                onchange="var u=new URL(window.location.href);u.searchParams.set('lang',this.value);window.location.href=u.toString();">
+            <option th:each="l : ${languages}" th:value="${l.key}" th:text="${l.value}"
+                    th:selected="${l.key == lang}"></option>
+        </select>
+        <th:block th:if="${currentUser == null}">
+            <a class="link" th:href="@{/login}" th:text="#{nav.login}">Log in</a>
+            <a class="btn small primary" th:href="@{/register}" th:text="#{nav.register}">Sign up</a>
+        </th:block>
+        <th:block th:if="${currentUser != null}">
+            <a class="link" th:if="${currentUser.admin}" th:href="@{/admin}" th:text="#{nav.admin}">Admin</a>
+            <a class="link" th:href="@{/account}" th:text="#{nav.account}">My account</a>
+            <form class="inline" th:action="@{/logout}" method="post">
+                <button class="btn small" type="submit" th:text="#{nav.logout}">Log out</button>
+            </form>
+        </th:block>
+    </div>
+    <p class="notice" th:if="${!#strings.isEmpty(site['notice'])}" th:text="${site['notice']}"></p>
+</header>
+
+<!-- ========== MESSAGES ========== -->
+<div th:fragment="messages">
+    <div class="alert success" th:if="${successKey}" th:text="#{${successKey}}"></div>
+    <div class="alert success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert error" th:if="${errorKey}" th:text="#{${errorKey}}"></div>
+    <div class="alert error" th:if="${error}" th:text="${error}"></div>
+</div>
+
+<!-- ========== CARDS ========== -->
+<div class="card" th:fragment="tourCard(t)">
+    <a th:href="@{/tours/{id}(id=${t.id})}"><img class="cover" th:src="${t.image}" alt=""></a>
+    <div class="card-body">
+        <span class="tag" th:if="${t.region != null}" th:text="${t.region.name}">Region</span>
+        <h3 th:text="${t.title}">Tour title</h3>
+        <p class="muted" th:text="${t.summary}">Summary</p>
+        <p class="price">
+            <span th:text="#{common.from}">from</span>
+            <b th:text="'$' + ${t.pricePerPerson}">$0</b>
+            <span class="muted" th:text="#{common.perPerson}">per person</span>
+            <span class="muted" th:text="' | ' + ${t.durationDays} + ' ' + #{common.days}"></span>
+        </p>
+        <a class="btn primary" th:href="@{/tours/{id}(id=${t.id})}" th:text="#{common.details}">Details</a>
+    </div>
+</div>
+
+<div class="card" th:fragment="heliCard(h, mode)">
+    <a th:href="${mode == 'rent'} ? @{/rent/{id}(id=${h.id})} : @{/buy/{id}(id=${h.id})}">
+        <img class="cover" th:src="${h.image}" alt="">
+    </a>
+    <div class="card-body">
+        <h3 th:text="${h.fullName}">Brand Model</h3>
+        <p class="muted" th:text="${h.productionYear} + ' | ' + ${h.seats} + ' ' + #{common.seats}">2020 | 6</p>
+        <p class="muted" th:text="${h.description}">Description</p>
+        <p class="price" th:if="${mode == 'rent'}">
+            <b th:text="'$' + ${h.rentPricePerHour}">$0</b> <span class="muted" th:text="#{common.perHour}">per hour</span>
+        </p>
+        <p class="price" th:if="${mode == 'buy'}">
+            <b th:text="'$' + ${h.salePrice}">$0</b>
+        </p>
+        <a class="btn primary" th:text="#{common.details}"
+           th:href="${mode == 'rent'} ? @{/rent/{id}(id=${h.id})} : @{/buy/{id}(id=${h.id})}">Details</a>
+    </div>
+</div>
+
+<!-- ========== INQUIRY FORM (consultation, buy request, tour question) ========== -->
+<form class="form" method="post" th:action="@{/inquiries}" th:fragment="inquiryForm(type, helicopterId, tourId)">
+    <input type="hidden" name="type" th:value="${type}">
+    <input type="hidden" name="helicopterId" th:value="${helicopterId}">
+    <input type="hidden" name="tourId" th:value="${tourId}">
+
+    <label th:text="#{form.name}">Full name</label>
+    <input type="text" name="fullName" th:value="${currentUser != null} ? ${currentUser.fullName}" required>
+
+    <label th:text="#{form.email}">Email</label>
+    <input type="email" name="email" th:value="${currentUser != null} ? ${currentUser.email}" required>
+
+    <label th:text="#{form.phone}">Phone</label>
+    <input type="text" name="phone" th:value="${currentUser != null} ? ${currentUser.phone}">
+
+    <div class="two">
+        <div>
+            <label th:text="#{common.adults}">Adults</label>
+            <input type="number" name="adults" min="1" max="40" value="1" required>
+        </div>
+        <div>
+            <label th:text="#{common.children}">Children</label>
+            <input type="number" name="children" min="0" max="40" value="0" required>
+        </div>
+    </div>
+
+    <label th:text="#{form.dates}">Preferred dates</label>
+    <input type="text" name="preferredDates" maxlength="200">
+
+    <label th:text="#{form.message}">Message</label>
+    <textarea name="message" rows="4" maxlength="2000"></textarea>
+
+    <button class="btn primary" type="submit" th:text="#{common.send}">Send</button>
+</form>
+
+<!-- ========== FOOTER + FLOATING WHATSAPP + CHAT ========== -->
+<footer id="contact" class="footer" th:fragment="footer">
+    <div class="footer-grid">
+        <div>
+            <div class="logo">SKY LUX</div>
+            <p class="muted" th:text="${!#strings.isEmpty(site['description'])} ? ${site['description']} : #{hero.subtitle}">Subtitle</p>
+        </div>
+        <div>
+            <h4 th:text="#{footer.contact}">Contacts</h4>
+            <p th:if="${!#strings.isEmpty(site['phone'])}" th:text="${site['phone']}"></p>
+            <p th:if="${!#strings.isEmpty(site['email'])}"><a th:href="'mailto:' + ${site['email']}" th:text="${site['email']}"></a></p>
+            <p th:if="${!#strings.isEmpty(site['address'])}" th:text="${site['address']}"></p>
+            <p th:if="${!#strings.isEmpty(site['instagram'])}"><a th:href="${site['instagram']}" target="_blank" rel="noopener">Instagram</a></p>
+        </div>
+        <div>
+            <h4 th:text="#{nav.faq}">FAQ</h4>
+            <p><a th:href="@{/about}" th:text="#{nav.about}">About us</a></p>
+            <p><a th:href="@{/faq}" th:text="#{faq.title}">FAQ</a></p>
+            <p><a th:href="@{/consultation}" th:text="#{consult.title}">Consultation</a></p>
+        </div>
+    </div>
+    <p class="muted center" th:text="'© 2026 SkyLux. ' + #{footer.rights}">Rights</p>
+    <p class="muted center" style="font-size:12px" translate="no" th:text="'[server language: ' + ${lang} + ']'">[server language]</p>
+</footer>
+
+<div th:fragment="widgets">
+    <a class="whatsapp-btn" th:if="${!#strings.isEmpty(site['whatsapp'])}" th:href="${site['whatsapp']}"
+       target="_blank" rel="noopener" th:title="#{footer.whatsapp}">WhatsApp</a>
+
+    <button id="chat-toggle" class="chat-toggle" type="button" th:text="'? ' + #{chat.title}">? Help</button>
+    <div id="chat-box" class="chat-box" hidden
+         th:attr="data-hello=#{chat.hello},data-placeholder=#{chat.placeholder},data-send=#{chat.send}">
+        <div class="chat-head" th:text="#{chat.title}">Help assistant</div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <form id="chat-form" class="chat-form">
+            <input id="chat-input" type="text" maxlength="500" autocomplete="off">
+            <button type="submit" class="btn small primary" th:text="#{chat.send}">Send</button>
+        </form>
+    </div>
+    <script th:src="@{/js/chat.js}"></script>
+</div>
+
+<!-- ========== ADMIN HEADER ========== -->
+<header class="topbar admin" th:fragment="adminHeader">
+    <a class="logo" th:href="@{/admin}"><img class="mark" th:src="@{/images/logo.png}" alt=""><span th:text="${!#strings.isEmpty(site['company_name'])} ? ${site['company_name']} : 'SkyLux'">SkyLux</span></a>
+    <nav class="menu">
+        <a th:href="@{/admin/inquiries}">Requests</a>
+        <a th:href="@{/admin/bookings}">Bookings</a>
+        <a th:href="@{/admin/helicopters}">Helicopters</a>
+        <a th:href="@{/admin/tours}">Tours</a>
+        <a th:href="@{/admin/reviews}">Reviews</a>
+        <a th:href="@{/admin/settings}">Settings</a>
+    </nav>
+    <div class="right">
+        <a class="link" th:href="@{/}">Open site</a>
+        <form class="inline" th:action="@{/logout}" method="post">
+            <button class="btn small" type="submit">Log out</button>
+        </form>
+    </div>
+</header>
+
+<th:block th:fragment="lightbox">
+<dialog id="box"><button id="x">✕</button><button id="prev">‹</button><img id="big" alt=""><button id="next">›</button><button id="full">⛶</button></dialog>
+<script th:src="@{/js/gallery.js}"></script>
+</th:block>
+</body>
+</html>

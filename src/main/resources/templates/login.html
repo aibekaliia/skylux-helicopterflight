@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Log in')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container narrow">
+    <h1 th:text="#{auth.login}">Log in</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form class="form" method="post" th:action="@{/login}">
+        <input type="hidden" name="next" th:value="${next}">
+        <label th:text="#{form.email}">Email</label>
+        <input type="email" name="email" required>
+        <label th:text="#{form.password}">Password</label>
+        <input type="password" name="password" required>
+        <button class="btn primary" type="submit" th:text="#{auth.login}">Log in</button>
+        <p class="muted"><span th:text="#{auth.noAccount}">No account?</span>
+            <a th:href="@{/register}" th:text="#{auth.register}">Create account</a></p>
+    </form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Tours')}"></head>
+<body>
+<header th:replace="~{fragments :: adminHeader}"></header>
+<main class="container wide">
+    <h1>Tours</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <p><a class="btn primary" th:href="@{/admin/tours/new}">Add tour</a></p>
+    <table>
+        <thead>
+        <tr><th>#</th><th>Tour</th><th>Region</th><th>Days</th><th>Price / person</th><th>Active</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${tours}">
+            <td th:text="${t.id}">1</td>
+            <td th:text="${t.title}">Tour</td>
+            <td th:text="${t.region != null} ? ${t.region.name} : '-'">Region</td>
+            <td th:text="${t.durationDays}">1</td>
+            <td th:text="'$' + ${t.pricePerPerson}">$0</td>
+            <td th:text="${t.active} ? 'Yes' : 'No'">Yes</td>
+            <td>
+                <a class="btn small" th:href="@{/admin/tours/{id}/edit(id=${t.id})}">Edit</a>
+                <form class="inline" method="post" th:action="@{/admin/tours/{id}/delete(id=${t.id})}"
+                      onsubmit="return confirm('Delete this tour?');">
+                    <button class="btn danger small" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

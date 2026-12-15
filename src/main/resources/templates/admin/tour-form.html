@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Tour')}"></head>
+<body>
+<header th:replace="~{fragments :: adminHeader}"></header>
+<main class="container narrow">
+    <h1 th:text="${tour.id == null} ? 'Add tour' : 'Edit tour'">Tour</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form class="form" th:object="${tour}" method="post"
+          th:action="${tour.id == null} ? @{/admin/tours} : @{/admin/tours/{id}(id=${tour.id})}">
+        <label>Region</label>
+        <select th:field="*{regionId}">
+            <option th:each="r : ${regions}" th:value="${r.id}" th:text="${r.name}">Region</option>
+        </select>
+        <div class="two">
+            <div><label>Duration (days)</label><input type="number" th:field="*{durationDays}" required></div>
+            <div><label>Max group size</label><input type="number" th:field="*{maxGroupSize}" required></div>
+        </div>
+        <div class="two">
+            <div><label>Price per person ($)</label><input type="number" step="0.01" th:field="*{pricePerPerson}" required></div>
+            <div><label>Child price (% of adult price)</label><input type="number" th:field="*{childPercent}" required></div>
+        </div>
+        <label class="check"><input type="checkbox" th:field="*{active}"> Active (shown on the site)</label>
+        <label>Photo (link, or a file path like /images/ala-archa.jpg)</label>
+        <input type="text" th:field="*{imageUrl}">
+
+        <label>Helicopters on this tour</label>
+        <div class="check" th:each="h : ${allHelicopters}">
+            <label class="check">
+                <input type="checkbox" name="helicopterIds" th:value="${h.id}" th:checked="${selectedIds.contains(h.id)}">
+                <span th:text="${h.fullName}">Helicopter</span>
+            </label>
+        </div>
+
+        <h3>English</h3>
+        <label>Title</label><input type="text" name="tr_en_title" th:value="${tr['en_title'] ?: tr['tr_en_title']}">
+        <label>Summary</label><textarea name="tr_en_summary" rows="3" th:text="${tr['en_summary'] ?: tr['tr_en_summary']}"></textarea>
+        <label>What to bring</label><textarea name="tr_en_tips" rows="2" th:text="${tr['en_tips'] ?: tr['tr_en_tips']}"></textarea>
+
+        <h3>Русский</h3>
+        <label>Title</label><input type="text" name="tr_ru_title" th:value="${tr['ru_title'] ?: tr['tr_ru_title']}">
+        <label>Summary</label><textarea name="tr_ru_summary" rows="3" th:text="${tr['ru_summary'] ?: tr['tr_ru_summary']}"></textarea>
+        <label>What to bring</label><textarea name="tr_ru_tips" rows="2" th:text="${tr['ru_tips'] ?: tr['tr_ru_tips']}"></textarea>
+
+        <h3>Кыргызча</h3>
+        <label>Title</label><input type="text" name="tr_ky_title" th:value="${tr['ky_title'] ?: tr['tr_ky_title']}">
+        <label>Summary</label><textarea name="tr_ky_summary" rows="3" th:text="${tr['ky_summary'] ?: tr['tr_ky_summary']}"></textarea>
+        <label>What to bring</label><textarea name="tr_ky_tips" rows="2" th:text="${tr['ky_tips'] ?: tr['tr_ky_tips']}"></textarea>
+        <p class="muted">Other languages show the English text.</p>
+
+        <button class="btn primary" type="submit">Save</button>
+        <a class="btn" th:href="@{/admin/tours}">Back</a>
+    </form>
+
+    <th:block th:if="${tour.id != null}">
+        <h2>Departure dates</h2>
+        <table th:if="${allDepartures != null and !#lists.isEmpty(allDepartures)}">
+            <thead><tr><th>Date</th><th>Seats</th><th>Left</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="d : ${allDepartures}">
+                <td th:text="${#temporals.format(d.startDate, 'dd MMM yyyy')}">date</td>
+                <td th:text="${d.seatsTotal}">6</td>
+                <td th:text="${d.seatsLeft}">6</td>
+                <td>
+                    <form class="inline" method="post"
+                          th:action="@{/admin/tours/{id}/departures/{did}/delete(id=${tour.id},did=${d.id})}"
+                          onsubmit="return confirm('Delete this date?');">
+                        <button class="btn danger small" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <form class="form" method="post" th:action="@{/admin/tours/{id}/departures(id=${tour.id})}">
+            <div class="two">
+                <div><label>New date</label><input type="date" name="startDate" required></div>
+                <div><label>Seats</label><input type="number" name="seats" min="1" value="6" required></div>
+            </div>
+            <button class="btn primary" type="submit">Add date</button>
+        </form>
+    </th:block>
+</main>
+</body>
+</html>

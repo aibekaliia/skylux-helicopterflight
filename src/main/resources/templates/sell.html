@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Sell Your Helicopter')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container narrow">
+<h1>Sell Your Helicopter</h1>
+<div th:replace="~{fragments :: messages}"></div>
+<form class="form" method="post" th:action="@{/sell}" enctype="multipart/form-data">
+<label>Manufacturer</label><input name="manufacturer" type="text" required maxlength="150">
+<label>Model</label><input name="model" type="text" required maxlength="150">
+<label>Year</label><input name="year" type="number" required min="0">
+<label>Flight Hours</label><input name="hours" type="number" required min="0">
+<label>Technical Condition</label><input name="condition" type="text" required maxlength="150">
+<label>Asking Price, $</label><input name="price" type="number" required min="0">
+<label>Owner Name</label><input name="fullName" type="text" required maxlength="150">
+<label>Phone</label><input name="phone" type="tel" required maxlength="150">
+<label>Email</label><input name="email" type="email" required maxlength="150">
+<label>Helicopter Photos (JPG or PNG, up to 5)</label><input type="file" name="photos" accept="image/jpeg,image/png" multiple>
+<label>Additional Information</label><textarea name="info" maxlength="1000"></textarea>
+<button class="btn primary">Send request</button></form>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

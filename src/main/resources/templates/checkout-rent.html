@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('Checkout')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+<main class="container">
+    <h1 th:text="#{checkout.title}">Checkout</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <div class="checkout">
+        <div class="box">
+            <img class="cover" th:src="${helicopter.image}" alt="">
+            <h3 th:text="${helicopter.fullName}">Brand Model</h3>
+            <p class="muted" th:text="${helicopter.seats} + ' ' + #{common.seats}">6 seats</p>
+            <p th:text="'$' + ${helicopter.rentPricePerHour} + ' ' + #{common.perHour}">$0 per hour</p>
+            <h3><span th:text="#{common.total}">Total</span>: $<span id="total">0</span></h3>
+        </div>
+
+        <form class="form" method="post" th:action="@{/checkout/rent/{id}(id=${helicopter.id})}"
+              th:attr="data-rate=${helicopter.rentPricePerHour}" id="rent-form">
+            <label th:text="#{checkout.startTime}">Start date and time</label>
+            <input type="datetime-local" name="startTime" th:value="${form.startTime}" required>
+            <div class="two">
+                <div>
+                    <label th:text="#{checkout.hours}">Hours</label>
+                    <input type="number" name="hours" min="1" max="12" th:value="${form.hours}" required>
+                </div>
+                <div>
+                    <label th:text="#{checkout.passengers}">Passengers</label>
+                    <input type="number" name="passengers" min="1" th:max="${helicopter.seats}" th:value="${form.passengers}" required>
+                </div>
+            </div>
+
+            <h3 th:text="#{checkout.payment}">Payment</h3>
+            <p class="demo" th:text="#{checkout.demo}">Demo payment</p>
+            <label th:text="#{checkout.cardNumber}">Card number</label>
+            <input type="text" name="cardNumber" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required>
+            <div class="two">
+                <div>
+                    <label th:text="#{checkout.expiry}">Expiry</label>
+                    <input type="text" name="expiry" autocomplete="off" placeholder="12/30" maxlength="5" required>
+                </div>
+                <div>
+                    <label th:text="#{checkout.cvv}">CVV</label>
+                    <input type="password" name="cvv" inputmode="numeric" autocomplete="off" maxlength="4" required>
+                </div>
+            </div>
+            <label th:text="#{checkout.cardName}">Name on card</label>
+            <input type="text" name="holderName" autocomplete="off" required>
+            <button class="btn primary big" type="submit" th:text="#{checkout.pay}">Pay and book</button>
+        </form>
+    </div>
+<div class="box" th:each="k : ${ {'booking_terms','cancel_terms','payment_info'} }" th:if="${!#strings.isEmpty(site[k])}" th:text="${site[k]}"></div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+<script>
+    (function () {
+        var form = document.getElementById('rent-form');
+        var rate = parseFloat(form.dataset.rate);
+        function update() {
+            var h = parseInt(form.hours.value) || 0;
+            document.getElementById('total').textContent = (h * rate).toFixed(2);
+        }
+        form.hours.addEventListener('input', update);
+        update();
+    })();
+</script>
+</body>
+</html>

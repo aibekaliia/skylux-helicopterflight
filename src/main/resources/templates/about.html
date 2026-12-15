@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${lang}">
+<head th:replace="~{fragments :: head('About')}"></head>
+<body>
+<header th:replace="~{fragments :: siteHeader}"></header>
+
+<section class="about-banner">
+    <div class="about-banner-text">
+        <h1 th:text="#{about.title}">About SkyLux</h1>
+        <p th:text="#{about.lead}">Lead</p>
+    </div>
+</section>
+
+<main class="container">
+    <div class="detail">
+        <div>
+            <p class="big-text" th:text="#{about.story}">Story</p>
+            <h2 th:text="#{about.missionTitle}">Our mission</h2>
+            <p th:text="#{about.mission}">Mission</p>
+        </div>
+        <img class="cover big" th:src="@{/images/cabin.jpg}" alt="">
+    </div>
+
+    <h2 th:text="#{why.title}">Why Choose SKY LUX</h2>
+    <div class="grid three"><div class="why" th:each="n : ${#numbers.sequence(1,3)}"><h3 th:text="#{'why.head' + ${n}}"></h3><p th:text="#{'why.text' + ${n}}"></p></div></div>
+
+    <h2 th:text="#{reviews.title}">What our guests say</h2>
+    <div class="slider"><blockquote class="review" th:each="r : ${reviews}"><div class="stars" th:text="|${r.RATING} / 5 ★|"></div><p th:text="${r.BODY}"></p><footer th:text="|${r.AUTHOR} · ${r.REVIEW_DATE}|"></footer></blockquote></div>
+
+    <div class="stats-row">
+        <div><b>2019</b><span th:text="#{about.statSince}">Since</span></div>
+        <div><b>6</b><span th:text="#{about.statHelicopters}">Helicopters</span></div>
+        <div><b>3 500+</b><span th:text="#{about.statFlights}">Flights</span></div>
+        <div><b>12 000+</b><span th:text="#{about.statGuests}">Happy guests</span></div>
+    </div>
+
+    <h2 th:text="#{about.timelineTitle}">Our story</h2>
+    <ul class="timeline">
+        <li th:text="#{about.t1}">2019</li>
+        <li th:text="#{about.t2}">2021</li>
+        <li th:text="#{about.t3}">2023</li>
+        <li th:text="#{about.t4}">2026</li>
+    </ul>
+
+    <h2 th:text="#{about.licenseTitle}">License and safety</h2>
+    <div class="detail">
+        <div>
+            <p th:text="#{about.licenseText}">License text</p>
+            <p class="demo" th:text="#{about.demoNote}">Demo note</p>
+        </div>
+
+        <!-- Demo certificate (fictional company, for the university project) -->
+        <div class="cert">
+            <div class="cert-stamp">DEMO</div>
+            <div class="cert-small">Aviation Authority (demo)</div>
+            <h3>AIR OPERATOR CERTIFICATE</h3>
+            <p class="cert-small">This is to certify that</p>
+            <p class="cert-name">SkyLux LLC</p>
+            <p class="cert-small">is approved to conduct commercial helicopter operations:<br>
+                charter flights, sightseeing tours and passenger transport.</p>
+            <table class="cert-table">
+                <tr><td>Certificate No.</td><td>DEMO-0001</td></tr>
+                <tr><td>Issued</td><td>15 March 2019</td></tr>
+                <tr><td>Valid until</td><td>15 March 2029</td></tr>
+                <tr><td>Base</td><td>Bishkek, Kyrgyzstan</td></tr>
+            </table>
+            <p class="cert-foot">Fictional document for a university project. Not an official certificate.</p>
+        </div>
+    </div>
+
+    <h2 th:text="#{about.gallery}">Fly in comfort</h2>
+    <div class="gallery">
+        <img th:src="@{/images/door.jpg}" alt="">
+        <img th:src="@{/images/cockpit.jpg}" alt="">
+        <img th:src="@{/images/about-mountains.jpg}" alt="">
+        <img th:src="@{/images/sunset-sea.jpg}" alt="">
+    </div>
+
+    <p><a class="btn primary" th:href="@{/consultation}" th:text="#{consult.title}">Consultation</a></p>
+<h2>Our Values</h2><p>Safety first. Honest information. Care for every guest.</p>
+<h2>Our Team</h2><p class="muted">Demo profiles for a study project.</p><div class="group"><button type="button" onclick="this.parentNode.querySelector('div').scrollBy({left:-600,behavior:'smooth'})">‹</button><div><img th:src="@{/images/group1.jpg}" alt="Our group"><img th:src="@{/images/group2.jpg}" alt="Our group"><img th:src="@{/images/group3.jpg}" alt="Our group"><img th:src="@{/images/team.jpg}" alt="Our group"></div><button type="button" onclick="this.parentNode.querySelector('div').scrollBy({left:600,behavior:'smooth'})">›</button></div><p class="muted">Illustrative photo.</p>
+<div class="grid">
+<div class="card"><img class="cover" th:src="@{/images/founder.jpg}" alt=""><div class="card-body"><h3>Name to be added</h3><p>Founder &amp; CEO</p><button class="btn" onclick="document.getElementById('m0').showModal()">Profile</button></div></div>
+<dialog class="profile" id="m0"><img class="cover" th:src="@{/images/founder.jpg}" alt=""><h3>Name to be added</h3><p><b>Founder &amp; CEO</b></p><p>Leads the company and its development.</p><p>Experience: demo, to be added.</p><p>Education: demo, to be added.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<div class="card"><div class="avatar">D</div><div class="card-body"><h3>Daniyar S.</h3><p>Chief Pilot</p><button class="btn" onclick="document.getElementById('m1').showModal()">Profile</button></div></div>
+<dialog class="profile" id="m1"><div class="avatar">D</div><h3>Daniyar S.</h3><p><b>Chief Pilot</b></p><p>Plans flights and watches safety.</p><p>Experience: demo, to be added.</p><p>Education: demo, to be added.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<div class="card"><div class="avatar">A</div><div class="card-body"><h3>Ainura K.</h3><p>Operations Manager</p><button class="btn" onclick="document.getElementById('m2').showModal()">Profile</button></div></div>
+<dialog class="profile" id="m2"><div class="avatar">A</div><h3>Ainura K.</h3><p><b>Operations Manager</b></p><p>Organises daily work.</p><p>Experience: demo, to be added.</p><p>Education: demo, to be added.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<div class="card"><div class="avatar">T</div><div class="card-body"><h3>Timur B.</h3><p>Flight Coordinator</p><button class="btn" onclick="document.getElementById('m3').showModal()">Profile</button></div></div>
+<dialog class="profile" id="m3"><div class="avatar">T</div><h3>Timur B.</h3><p><b>Flight Coordinator</b></p><p>Coordinates dates and passengers.</p><p>Experience: demo, to be added.</p><p>Education: demo, to be added.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<div class="card"><div class="avatar">R</div><div class="card-body"><h3>Ruslan M.</h3><p>Aviation Maintenance Specialist</p><button class="btn" onclick="document.getElementById('m4').showModal()">Profile</button></div></div>
+<dialog class="profile" id="m4"><div class="avatar">R</div><h3>Ruslan M.</h3><p><b>Aviation Maintenance Specialist</b></p><p>Looks after the helicopters.</p><p>Experience: demo, to be added.</p><p>Education: demo, to be added.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+<div class="card"><div class="avatar">M</div><div class="card-body"><h3>Meerim T.</h3><p>Customer Relations Manager</p><button class="btn" onclick="document.getElementById('m5').showModal()">Profile</button></div></div>
+<dialog class="profile" id="m5"><div class="avatar">M</div><h3>Meerim T.</h3><p><b>Customer Relations Manager</b></p><p>Answers guests and helps with requests.</p><p>Experience: demo, to be added.</p><p>Education: demo, to be added.</p><form method="dialog"><button class="btn">Close</button></form></dialog>
+</div>
+</main>
+
+<footer th:replace="~{fragments :: footer}"></footer>
+<div th:replace="~{fragments :: widgets}"></div>
+</body>
+</html>

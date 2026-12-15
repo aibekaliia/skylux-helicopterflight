@@ -1,0 +1,207 @@
+-- Demo data. Prices, phone numbers and links are SAMPLES: replace them with real ones in the Admin panel.
+
+INSERT INTO region (region_code, image_url) VALUES
+ ('bishkek', '/images/bishkek.jpg'), ('ala-archa', '/images/ala-archa.jpg'), ('issyk-kul', '/images/issyk-kul.jpg'), ('jeti-oguz', '/images/jeti-oguz.jpg'), ('tamga', '/images/tamga.jpg'), ('song-kol', '/images/song-kol.jpg'), ('karakol', '/images/karakol.jpg');
+
+INSERT INTO helicopter (brand, model, production_year, seats, range_km, cruise_speed_kmh, for_rent, for_sale, rent_price_per_hour, sale_price, available, image_url) VALUES
+ ('Robinson', 'R44 Raven II', 2018, 4, 560, 200, TRUE, TRUE, 1200.00, 380000.00, TRUE, '/images/r44.jpg'),
+ ('Airbus',   'H125',         2020, 6, 600, 240, TRUE, TRUE, 2500.00, 2400000.00, TRUE, '/images/h125.jpg'),
+ ('Bell',     '407',          2019, 6, 600, 240, TRUE, TRUE, 2800.00, 2300000.00, TRUE, '/images/bell407.jpg'),
+ ('Leonardo', 'AW109',        2021, 7, 930, 285, TRUE, TRUE, 3500.00, 5200000.00, TRUE, '/images/aw109.jpg'),
+ ('Airbus',   'H145',         2022, 9, 680, 250, TRUE, FALSE, 4200.00, NULL, TRUE, '/images/h145.jpg'),
+ ('Mil',      'Mi-8',         2012, 20, 580, 230, TRUE, FALSE, 3000.00, NULL, TRUE, '/images/mi8.jpg');
+
+INSERT INTO tour (region_id, duration_days, price_per_person, child_percent, max_group_size, active, image_url) VALUES
+ (1, 1, 120.00, 70, 4, TRUE, '/images/bishkek.jpg'),
+ (2, 1, 350.00, 70, 4, TRUE, '/images/ala-archa.jpg'),
+ (3, 1, 420.00, 70, 6, TRUE, '/images/issyk-kul.jpg'),
+ (4, 1, 480.00, 70, 6, TRUE, '/images/jeti-oguz.jpg'),
+ (5, 2, 760.00, 70, 6, TRUE, '/images/tamga.jpg'),
+ (6, 2, 950.00, 70, 6, TRUE, '/images/song-kol.jpg'),
+ (7, 2, 880.00, 70, 6, TRUE, '/images/karakol.jpg'),
+ (3, 3, 1650.00, 70, 6, TRUE, '/images/tien-shan.jpg');
+
+INSERT INTO tour_helicopter (tour_id, helicopter_id) VALUES
+ (1,1),(1,2),(2,1),(2,2),(3,2),(3,3),(4,2),(4,3),(5,2),(5,4),(6,3),(6,4),(7,3),(7,4),(8,2),(8,4),(8,5);
+
+INSERT INTO tour_departure (tour_id, start_date, seats_total) VALUES
+ (1,'2027-01-16',4),(1,'2027-02-06',4),(1,'2027-03-13',4),
+ (2,'2027-01-23',6),(2,'2027-03-20',6),(2,'2027-06-12',6),
+ (3,'2027-02-13',6),(3,'2027-06-19',6),(3,'2027-07-10',6),
+ (4,'2027-03-06',6),(4,'2027-06-26',6),
+ (5,'2027-07-03',6),(5,'2027-07-24',6),(5,'2027-08-14',6),
+ (6,'2027-06-05',6),(6,'2027-07-17',6),
+ (7,'2027-07-31',6),(7,'2027-08-21',6),
+ (8,'2027-06-18',6),(8,'2027-07-09',6),(8,'2027-08-06',6);
+
+INSERT INTO faq_item (sort_order) VALUES (1),(2),(3),(4),(5),(6),(7),(8);
+
+INSERT INTO site_setting (setting_key, setting_value) VALUES
+ ('whatsapp', 'https://wa.me/996555000000'),
+ ('email', 'info@helicopterflight.kg'),
+ ('phone', '+996 555 000 000'),
+ ('address', 'Bishkek, Kyrgyzstan'),
+ ('instagram', ''),
+ ('hero_video', '');
+
+-- ===== Translations: regions =====
+INSERT INTO translation (entity_type, entity_id, lang, field_name, content) VALUES
+ ('region',1,'en','name','Bishkek'),('region',1,'ru','name','Бишкек'),('region',1,'ky','name','Бишкек'),
+ ('region',2,'en','name','Ala-Archa National Park'),('region',2,'ru','name','Национальный парк Ала-Арча'),('region',2,'ky','name','Ала-Арча улуттук паркы'),
+ ('region',3,'en','name','Issyk-Kul Lake'),('region',3,'ru','name','Озеро Иссык-Куль'),('region',3,'ky','name','Ысык-Көл көлү'),
+ ('region',4,'en','name','Jeti-Oguz'),('region',4,'ru','name','Жети-Огуз'),('region',4,'ky','name','Жети-Өгүз'),
+ ('region',5,'en','name','Tamga'),('region',5,'ru','name','Тамга'),('region',5,'ky','name','Тамга'),
+ ('region',6,'en','name','Song-Kol Lake'),('region',6,'ru','name','Озеро Сон-Куль'),('region',6,'ky','name','Соң-Көл көлү'),
+ ('region',7,'en','name','Karakol and Ala-Kul'),('region',7,'ru','name','Каракол и Ала-Куль'),('region',7,'ky','name','Каракол жана Ала-Көл');
+
+-- ===== Translations: helicopters =====
+INSERT INTO translation (entity_type, entity_id, lang, field_name, content) VALUES
+ ('helicopter',1,'en','description','Light and agile helicopter, perfect for small groups and scenic flights over Bishkek and Ala-Archa.'),
+ ('helicopter',1,'ru','description','Лёгкий и манёвренный вертолёт, идеален для небольших групп и обзорных полётов над Бишкеком и Ала-Арчой.'),
+ ('helicopter',1,'ky','description','Жеңил жана ийкемдүү тик учак, чакан топтор үчүн жана Бишкек менен Ала-Арча үстүндөгү саякаттар үчүн ылайыктуу.'),
+ ('helicopter',2,'en','description','Powerful single-engine helicopter with panoramic windows. Best for high mountain flights.'),
+ ('helicopter',2,'ru','description','Мощный одномоторный вертолёт с панорамными окнами. Лучший выбор для высокогорных полётов.'),
+ ('helicopter',2,'ky','description','Панорамалуу терезелүү күчтүү бир кыймылдаткычтуу тик учак. Бийик тоолорго учуу үчүн эң жакшы.'),
+ ('helicopter',3,'en','description','Comfortable and quiet cabin for up to six guests. A favourite for Issyk-Kul tours.'),
+ ('helicopter',3,'ru','description','Удобный и тихий салон до шести гостей. Любимый вертолёт для туров на Иссык-Куль.'),
+ ('helicopter',3,'ky','description','Алты конокко чейин ыңгайлуу жана тынч салон. Ысык-Көл турлары үчүн сүйүктүү тик учак.'),
+ ('helicopter',4,'en','description','Premium twin-engine helicopter with a luxury interior for VIP transfers and special events.'),
+ ('helicopter',4,'ru','description','Премиальный двухдвигательный вертолёт с роскошным салоном для VIP-трансферов и особых событий.'),
+ ('helicopter',4,'ky','description','VIP трансферлер жана өзгөчө иш-чаралар үчүн сонун салондуу премиум эки кыймылдаткычтуу тик учак.'),
+ ('helicopter',5,'en','description','Spacious twin-engine helicopter for larger groups and long routes.'),
+ ('helicopter',5,'ru','description','Просторный двухдвигательный вертолёт для больших групп и длинных маршрутов.'),
+ ('helicopter',5,'ky','description','Чоң топтор жана узак маршруттар үчүн кенен эки кыймылдаткычтуу тик учак.'),
+ ('helicopter',6,'en','description','Legendary heavy helicopter for expeditions, cargo and large groups in the mountains.'),
+ ('helicopter',6,'ru','description','Легендарный тяжёлый вертолёт для экспедиций, грузов и больших групп в горах.'),
+ ('helicopter',6,'ky','description','Экспедициялар, жүк жана тоодогу чоң топтор үчүн белгилүү оор тик учак.');
+
+-- ===== Translations: tours (title, summary, tips) =====
+INSERT INTO translation (entity_type, entity_id, lang, field_name, content) VALUES
+ ('tour',1,'en','title','Bishkek City Flight'),
+ ('tour',1,'ru','title','Полёт над Бишкеком'),
+ ('tour',1,'ky','title','Бишкек үстүндө учуу'),
+ ('tour',1,'en','summary','A 30-minute flight over the capital with the Ala-Too range on the horizon.'),
+ ('tour',1,'ru','summary','30-минутный полёт над столицей с хребтом Ала-Тоо на горизонте.'),
+ ('tour',1,'ky','summary','Борбор шаар үстүндө 30 мүнөттүк учуу, горизонтто Ала-Тоо кыркасы.'),
+ ('tour',1,'en','tips','Bring your passport or ID, a camera and a light jacket. Arrive 30 minutes before departure.'),
+ ('tour',1,'ru','tips','Возьмите паспорт или ID, камеру и лёгкую куртку. Приезжайте за 30 минут до вылета.'),
+ ('tour',1,'ky','tips','Паспорт же ID, камера жана жеңил куртка алыңыз. Учуудан 30 мүнөт мурун келиңиз.'),
+ ('tour',2,'en','title','Ala-Archa Heli Flight'),
+ ('tour',2,'ru','title','Вертолётный тур в Ала-Арчу'),
+ ('tour',2,'ky','title','Ала-Арчага тик учак менен саякат'),
+ ('tour',2,'en','summary','Fly over glaciers and peaks of Ala-Archa National Park and land at an alpine meadow for a picnic.'),
+ ('tour',2,'ru','summary','Полёт над ледниками и вершинами национального парка Ала-Арча и посадка на альпийском лугу для пикника.'),
+ ('tour',2,'ky','summary','Ала-Арча улуттук паркынын мөңгүлөрү жана чокулары үстүнөн учуп, альп шалбаасына конуп пикник өткөрөсүз.'),
+ ('tour',2,'en','tips','Warm layers, sunglasses, sun cream and hiking shoes. It can be 15 degrees colder in the mountains.'),
+ ('tour',2,'ru','tips','Тёплая одежда слоями, солнцезащитные очки, крем от солнца и треккинговая обувь. В горах на 15 градусов холоднее.'),
+ ('tour',2,'ky','tips','Жылуу кийим, күн көз айнек, күндөн сактоочу крем жана тоого ылайыктуу бут кийим. Тоодо 15 градуска муздак болот.'),
+ ('tour',3,'en','title','Issyk-Kul Lake Panorama'),
+ ('tour',3,'ru','title','Панорама озера Иссык-Куль'),
+ ('tour',3,'ky','title','Ысык-Көл көлүнүн панорамасы'),
+ ('tour',3,'en','summary','See the second largest alpine lake in the world from above and visit a beach on the north shore.'),
+ ('tour',3,'ru','summary','Увидите с высоты второе по величине горное озеро в мире и посетите пляж на северном берегу.'),
+ ('tour',3,'ky','summary','Дүйнөдөгү экинчи чоң тоо көлүн бийиктен көрүп, түндүк жээктеги пляжга барасыз.'),
+ ('tour',3,'en','tips','Swimwear and a towel in summer, sun cream, a hat and a camera.'),
+ ('tour',3,'ru','tips','Летом возьмите купальник и полотенце, крем от солнца, шляпу и камеру.'),
+ ('tour',3,'ky','tips','Жайында купальник жана сүлгү, күндөн сактоочу крем, шляпа жана камера алыңыз.'),
+ ('tour',4,'en','title','Jeti-Oguz and Skazka Canyon'),
+ ('tour',4,'ru','title','Жети-Огуз и каньон Сказка'),
+ ('tour',4,'ky','title','Жети-Өгүз жана Жомок капчыгайы'),
+ ('tour',4,'en','summary','The red rocks of Jeti-Oguz (Seven Bulls) and the colourful Skazka Fairy Tale Canyon from the air.'),
+ ('tour',4,'ru','summary','Красные скалы Жети-Огуз (Семь быков) и красочный каньон Сказка с высоты птичьего полёта.'),
+ ('tour',4,'ky','summary','Жети-Өгүздүн кызыл аскалары (Жети букача) жана Жомок капчыгайы абадан.'),
+ ('tour',4,'en','tips','Comfortable shoes for the landing site, a windproof jacket, water and a camera.'),
+ ('tour',4,'ru','tips','Удобная обувь для места посадки, ветровка, вода и камера.'),
+ ('tour',4,'ky','tips','Конуучу жайга ыңгайлуу бут кийим, шамалдан сактоочу куртка, суу жана камера.'),
+ ('tour',5,'en','title','Tamga and Barskoon Gorge'),
+ ('tour',5,'ru','title','Тамга и Барскоонское ущелье'),
+ ('tour',5,'ky','title','Тамга жана Барскоон капчыгайы'),
+ ('tour',5,'en','summary','Two days on the south shore of Issyk-Kul: red cliffs of Tamga, the Barskoon waterfalls and a night in a guest house.'),
+ ('tour',5,'ru','summary','Два дня на южном берегу Иссык-Куля: красные скалы Тамги, водопады Барскоона и ночь в гостевом доме.'),
+ ('tour',5,'ky','summary','Ысык-Көлдүн түштүк жээгинде эки күн: Тамганын кызыл аскалары, Барскоон шаркыратмалары жана конок үйдө түнөө.'),
+ ('tour',5,'en','tips','Small bag (up to 10 kg), warm sweater for the evening, toiletries and a power bank.'),
+ ('tour',5,'ru','tips','Небольшая сумка (до 10 кг), тёплый свитер на вечер, средства гигиены и powerbank.'),
+ ('tour',5,'ky','tips','Кичине сумка (10 кг чейин), кечки жылуу свитер, гигиена каражаттары жана powerbank.'),
+ ('tour',6,'en','title','Song-Kol Highlands'),
+ ('tour',6,'ru','title','Высокогорья Сон-Куль'),
+ ('tour',6,'ky','title','Соң-Көл жайлоосу'),
+ ('tour',6,'en','summary','Fly to a high-altitude lake at 3000 metres, stay in a yurt camp and meet nomad families.'),
+ ('tour',6,'ru','summary','Полёт к высокогорному озеру на высоте 3000 метров, ночёвка в юрточном лагере и знакомство с семьями кочевников.'),
+ ('tour',6,'ky','summary','3000 метр бийиктиктеги көлгө учуп, боз үй лагеринде түнөп, көчмөн үй-бүлөлөр менен таанышасыз.'),
+ ('tour',6,'en','tips','It gets cold at night, even in summer: bring a down jacket, hat, gloves and a sleeping bag liner.'),
+ ('tour',6,'ru','tips','Ночью холодно даже летом: возьмите пуховку, шапку, перчатки и вкладыш для спальника.'),
+ ('tour',6,'ky','tips','Түнү жайында да суук: пуховик, баш кийим, мээлей жана уктоочу баштык вкладышын алыңыз.'),
+ ('tour',7,'en','title','Karakol and Ala-Kul'),
+ ('tour',7,'ru','title','Каракол и Ала-Куль'),
+ ('tour',7,'ky','title','Каракол жана Ала-Көл'),
+ ('tour',7,'en','summary','Fly over Karakol valley to the turquoise Ala-Kul lake and the hot springs of Altyn-Arashan.'),
+ ('tour',7,'ru','summary','Полёт над долиной Каракола к бирюзовому озеру Ала-Куль и горячим источникам Алтын-Арашана.'),
+ ('tour',7,'ky','summary','Каракол өрөөнү аркылуу бирюза Ала-Көлгө жана Алтын-Арашандын ысык булактарына учуу.'),
+ ('tour',7,'en','tips','Swimwear for the hot springs, trekking shoes, warm clothes and a rain jacket.'),
+ ('tour',7,'ru','tips','Купальник для горячих источников, треккинговая обувь, тёплая одежда и дождевик.'),
+ ('tour',7,'ky','tips','Ысык булактар үчүн купальник, тоого бут кийим, жылуу кийим жана жамгырдан сактоочу куртка.'),
+ ('tour',8,'en','title','Tien Shan 3-Day Grand Tour'),
+ ('tour',8,'ru','title','Большой тур по Тянь-Шаню на 3 дня'),
+ ('tour',8,'ky','title','Тянь-Шань боюнча 3 күндүк чоң саякат'),
+ ('tour',8,'en','summary','Three days in the mountains: Ala-Archa glaciers, Issyk-Kul lake and the red rocks of Jeti-Oguz, with two nights in comfortable lodges.'),
+ ('tour',8,'ru','summary','Три дня в горах: ледники Ала-Арчи, озеро Иссык-Куль и красные скалы Жети-Огуза, две ночи в комфортабельных лоджах.'),
+ ('tour',8,'ky','summary','Тоодо үч күн: Ала-Арчанын мөңгүлөрү, Ысык-Көл жана Жети-Өгүздүн кызыл аскалары, ыңгайлуу конок үйлөрдө эки түнөө.'),
+ ('tour',8,'en','tips','Pack light (one soft bag up to 10 kg), warm layers, trekking shoes, sun cream, medicines you need and your documents.'),
+ ('tour',8,'ru','tips','Собирайтесь налегке (одна мягкая сумка до 10 кг), тёплые слои одежды, треккинговая обувь, крем от солнца, нужные лекарства и документы.'),
+ ('tour',8,'ky','tips','Жеңил чогулуңуз (10 кг чейин бир жумшак сумка), жылуу кийим, тоого бут кийим, күндөн сактоочу крем, керектүү дары-дармек жана документтер.');
+
+-- ===== Translations: FAQ =====
+INSERT INTO translation (entity_type, entity_id, lang, field_name, content) VALUES
+ ('faq',1,'en','question','How do I book a flight or a tour?'),
+ ('faq',1,'ru','question','Как забронировать полёт или тур?'),
+ ('faq',1,'ky','question','Учууну же турду кантип брондойм?'),
+ ('faq',1,'en','answer','Create an account, choose a tour date or a helicopter, fill in the passengers and pay by card. Your booking appears in your personal account at once.'),
+ ('faq',1,'ru','answer','Создайте аккаунт, выберите дату тура или вертолёт, укажите пассажиров и оплатите картой. Бронь сразу появится в личном кабинете.'),
+ ('faq',1,'ky','answer','Аккаунт түзүп, тур күнүн же тик учакты тандап, жүргүнчүлөрдү көрсөтүп, картадан төлөңүз. Брондоо дароо жеке кабинетте көрүнөт.'),
+ ('faq',2,'en','question','Can I get advice if I do not know what to choose?'),
+ ('faq',2,'ru','question','Можно ли получить консультацию, если я не знаю, что выбрать?'),
+ ('faq',2,'ky','question','Эмнени тандарымды билбесем, кеңеш алсам болобу?'),
+ ('faq',2,'en','answer','Yes. Open the Consultation page and tell us how many people travel, if there are children and what you like. Our manager will contact you with a suggestion.'),
+ ('faq',2,'ru','answer','Да. Откройте страницу консультации и напишите, сколько вас человек, есть ли дети и что вам нравится. Менеджер свяжется с вами с предложением.'),
+ ('faq',2,'ky','answer','Ооба. Кеңеш беттен канча адам барарыңызды, балдар барбы жана эмне жактыраарын жазыңыз. Менеджер сунуш менен байланышат.'),
+ ('faq',3,'en','question','Can children fly?'),
+ ('faq',3,'ru','question','Можно ли лететь с детьми?'),
+ ('faq',3,'ky','question','Балдар менен учса болобу?'),
+ ('faq',3,'en','answer','Yes, family flights are welcome. Children get a discount on tours. Please add the number of children when booking so we can prepare child seats and headphones.'),
+ ('faq',3,'ru','answer','Да, семейные полёты приветствуются. На турах для детей действует скидка. Укажите количество детей при бронировании, чтобы мы подготовили детские кресла и наушники.'),
+ ('faq',3,'ky','answer','Ооба, үй-бүлөлүк учуулар кубатталат. Турларда балдарга жеңилдик бар. Балдардын санын көрсөтүңүз, биз балдар отургучтарын жана кулакчындарды даярдайбыз.'),
+ ('faq',4,'en','question','What happens if the weather is bad?'),
+ ('faq',4,'ru','question','Что будет, если погода плохая?'),
+ ('faq',4,'ky','question','Аба ырайы начар болсо эмне болот?'),
+ ('faq',4,'en','answer','Safety comes first. If the pilot cannot fly because of weather, we move your flight to another date or return the money.'),
+ ('faq',4,'ru','answer','Безопасность на первом месте. Если пилот не может лететь из-за погоды, мы перенесём полёт на другую дату или вернём деньги.'),
+ ('faq',4,'ky','answer','Коопсуздук биринчи орунда. Аба ырайына байланыштуу учуу мүмкүн болбосо, биз учууну башка күнгө жылдырабыз же акчаны кайтарабыз.'),
+ ('faq',5,'en','question','Can I cancel my booking?'),
+ ('faq',5,'ru','question','Можно ли отменить бронь?'),
+ ('faq',5,'ky','question','Брондоону жокко чыгарсам болобу?'),
+ ('faq',5,'en','answer','You can cancel in your account for free up to 48 hours before the trip. Later, please contact our manager.'),
+ ('faq',5,'ru','answer','В личном кабинете можно бесплатно отменить бронь за 48 часов до поездки. Позже свяжитесь с менеджером.'),
+ ('faq',5,'ky','answer','Жеке кабинетте сапардан 48 саат мурун акысыз жокко чыгарууга болот. Кийинчерээк менеджер менен байланышыңыз.'),
+ ('faq',6,'en','question','Can I buy a helicopter?'),
+ ('faq',6,'ru','question','Можно ли купить вертолёт?'),
+ ('faq',6,'ky','question','Тик учак сатып алсам болобу?'),
+ ('faq',6,'en','answer','Yes. Open the Buy page, choose a helicopter and send a request. Our manager will contact you about price, documents and delivery.'),
+ ('faq',6,'ru','answer','Да. Откройте страницу покупки, выберите вертолёт и отправьте заявку. Менеджер свяжется с вами по цене, документам и доставке.'),
+ ('faq',6,'ky','answer','Ооба. Сатып алуу бетин ачып, тик учакты тандап, өтүнмө жөнөтүңүз. Менеджер баасы, документтери жана жеткирүү боюнча байланышат.'),
+ ('faq',7,'en','question','How much luggage can I take?'),
+ ('faq',7,'ru','question','Сколько багажа можно взять?'),
+ ('faq',7,'ky','question','Канча жүк алсам болот?'),
+ ('faq',7,'en','answer','One soft bag up to 10 kg per person. Each tour page has a short list of things to bring.'),
+ ('faq',7,'ru','answer','Одна мягкая сумка до 10 кг на человека. На странице каждого тура есть краткий список вещей.'),
+ ('faq',7,'ky','answer','Бир адамга 10 кг чейин бир жумшак сумка. Ар бир тур бетинде алып жүрүүчү буюмдардын кыскача тизмеси бар.'),
+ ('faq',8,'en','question','Is it safe?'),
+ ('faq',8,'ru','question','Это безопасно?'),
+ ('faq',8,'ky','question','Бул коопсузбу?'),
+ ('faq',8,'en','answer','Our flights are operated by experienced licensed pilots on regularly serviced helicopters. Every flight starts with a safety briefing.'),
+ ('faq',8,'ru','answer','Полёты выполняют опытные пилоты с лицензией на регулярно обслуживаемых вертолётах. Каждый полёт начинается с инструктажа по безопасности.'),
+ ('faq',8,'ky','answer','Учууларды тажрыйбалуу лицензиялуу учкучтар үзгүлтүксүз тейленген тик учактарда аткарат. Ар бир учуу коопсуздук боюнча инструктаждан башталат.');
+
+INSERT INTO review (author, rating, body, review_date) VALUES
+ ('Aizada', 5, 'Issyk-Kul from the air was unforgettable.', '2026-09-12'),
+ ('Daniel', 5, 'Clear booking and a very calm pilot.', '2026-10-03'),
+ ('Minji', 4, 'A lovely surprise for our anniversary.', '2026-11-20');
